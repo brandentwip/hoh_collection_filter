@@ -30,6 +30,11 @@
 </nav>
 
 {% stylesheet %}
+  .breadcrumbs {
+    padding: var(--gap-3xl) var(--page-margin) var(--gap-2xl);
+    color: var(--color-foreground);
+  }
+
   .breadcrumbs__list {
     display: flex;
     flex-wrap: wrap;
@@ -38,12 +43,21 @@
     list-style: none;
     margin: 0;
     padding: 0;
+    font-size: var(--font-paragraph-medium--size);
   }
 
   .breadcrumbs__item {
     display: inline-flex;
     align-items: center;
     gap: var(--gap-xs);
+  }
+
+  .breadcrumbs__item a {
+    color: var(--color-foreground);
+  }
+
+  .breadcrumbs__item[aria-current='page'] {
+    font-weight: var(--font-weight-bold);
   }
 
   .breadcrumbs__item + .breadcrumbs__item::before {
