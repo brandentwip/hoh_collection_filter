@@ -88,11 +88,6 @@
     ]
   }, "mainEntityOfPage": { "@type": "WebPage", "@id": {{ request.origin | append: article.url | json }} } }
 </script>
-{% if article.metafields.custom.faq != blank %}
-  <script type="application/ld+json">
-    { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": {{ article.metafields.custom.faq.value }} }
-  </script>
-{% endif %}
 {% stylesheet %}
   .blog-post-comments-container {
     width: 100%;

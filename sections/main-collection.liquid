@@ -80,9 +80,9 @@
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "{{ collection.title | escape }}",
-    "description": "{{ collection.description | strip_html | truncate: 200 | escape }}",
-    "url": "{{ shop.url }}/collections/{{ collection.handle }}",
+    "name": {{ collection.title | json }},
+    "description": {{ collection.description | strip_html | json }},
+    "url": {{ shop.url | append: collection.url | json }},
     "breadcrumb": {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -90,13 +90,13 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "{{ shop.url }}"
+          "item": {{ shop.url | json }}
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "{{ collection.title | escape }}",
-          "item": "{{ shop.url }}/collections/{{ collection.handle }}"
+          "name": {{ collection.title | json }},
+          "item": {{ shop.url | append: collection.url | json }}
         }
       ]
     }

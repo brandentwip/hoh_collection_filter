@@ -37,13 +37,6 @@
       >
     {%- endif -%}
 
-    {% if article.metafields.custom.faq_schema %}
-<script type="application/ld+json">{{ article.metafields.custom.faq_schema.value }}</script>
-{% endif %}
-
-
-   
-
     {% comment %} This a way to wait for main content to load when navigating to a new page so that the view transitions can work consistently {% endcomment %}
     {% if settings.transition_to_main_product or settings.page_transition_enabled %}
       <link

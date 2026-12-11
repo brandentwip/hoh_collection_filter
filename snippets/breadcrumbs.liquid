@@ -1,9 +1,5 @@
 {% liquid
   assign breadcrumb_collection = collection
-
-  if template.name == 'product' and product != blank and breadcrumb_collection == blank
-    assign breadcrumb_collection = product.collections | first
-  endif
 %}
 
 <nav class="breadcrumbs page-width-normal" aria-label="Breadcrumb">
