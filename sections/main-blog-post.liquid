@@ -90,7 +90,7 @@
 </script>
 {% if article.metafields.custom.faq != blank %}
   <script type="application/ld+json">
-    { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": {{ article.metafields.custom.faq.value }} }
+    { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": {{ article.metafields.custom.faq.value | json }} }
   </script>
 {% endif %}
 {% stylesheet %}
