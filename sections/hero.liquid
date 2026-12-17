@@ -148,7 +148,7 @@
           width: section.settings.image_1.width,
           widths: widths,
           height: section.settings.image_1.height,
-          alt: section.settings.image_1.alt,
+          alt: section.settings.image_1.alt | default: '',
           class: 'hero__media',
           sizes: sizes,
           fetchpriority: fetch_priority,
@@ -164,7 +164,7 @@
           width: section.settings.image_1.width,
           widths: widths,
           height: section.settings.image_1.height,
-          alt: section.settings.image_1.alt,
+          alt: section.settings.image_1.alt | default: '',
           class: 'hero__media',
           sizes: sizes,
           fetchpriority: fetch_priority,
@@ -200,7 +200,7 @@
             width: section.settings.image_1_mobile.width,
             widths: mobile_widths,
             height: section.settings.image_1_mobile.height,
-            alt: section.settings.image_1_mobile.alt,
+            alt: section.settings.image_1_mobile.alt | default: '',
             class: 'hero__media',
             sizes: sizes_mobile,
             fetchpriority: fetch_priority,
@@ -254,7 +254,7 @@
           width: section.settings.image_2.width,
           widths: widths,
           height: section.settings.image_2.height,
-          alt: section.settings.image_2.alt,
+          alt: section.settings.image_2.alt | default: '',
           class: 'hero__media',
           sizes: sizes,
           fetchpriority: fetch_priority,
@@ -270,7 +270,7 @@
           width: section.settings.image_2.width,
           widths: widths,
           height: section.settings.image_2.height,
-          alt: section.settings.image_2.alt,
+          alt: section.settings.image_2.alt | default: '',
           class: 'hero__media',
           sizes: sizes,
           fetchpriority: fetch_priority,
@@ -306,7 +306,7 @@
             width: section.settings.image_2_mobile.width,
             widths: mobile_widths,
             height: section.settings.image_2_mobile.height,
-            alt: section.settings.image_2_mobile.alt,
+            alt: section.settings.image_2_mobile.alt | default: '',
             class: 'hero__media',
             sizes: sizes_mobile,
             fetchpriority: fetch_priority,
@@ -516,6 +516,7 @@
       <a
         href="{{ section.settings.link }}"
         class="hero__link"
+        aria-label="{{ section.settings.link | split: '/' | last | replace: '-', ' ' | capitalize | default: 'Shop collection' }}"
         {% if section.settings.open_in_new_tab %}
           target="_blank" rel="noopener"
         {% endif %}

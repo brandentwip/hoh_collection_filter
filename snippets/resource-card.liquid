@@ -92,6 +92,7 @@
             sizes: image_sizes,
             ref: ref_image_to_transition,
             data-media-id: featured_image.id,
+            alt: featured_image.alt | default: resource.title,
             style: primary_focal_point_style
         }}
         {%- if image_hover and resource.media.size > 1 -%}
