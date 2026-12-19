@@ -293,7 +293,7 @@
       </section>
       <section class="hoh-finish">
         <h2>{{ section.settings.finish_heading | escape }}</h2>
-        <a class="hoh-btn" href="{{ section.settings.best_sellers_url }}">{{ section.settings.finish_button | escape }}</a>
+        <a class="hoh-btn" href="{{ section.settings.finish_button_url | default: section.settings.best_sellers_url | default: routes.all_products_collection_url }}">{{ section.settings.finish_button | escape }}</a>
       </section>
     </div>
   </main>
@@ -316,11 +316,11 @@
 
 {% stylesheet %}
 .hoh-craft-page,.hoh-craft-page *,.hoh-craft-page *::before,.hoh-craft-page *::after{box-sizing:border-box}
-.hoh-craft-page{width:100vw;max-width:none;position:relative;left:50%;margin-left:-50vw;overflow-x:clip;background:var(--hoh-paper);color:var(--hoh-ink);font:16px/1.52 Inter,Arial,sans-serif}
+.hoh-craft-page{background:var(--hoh-paper);color:var(--hoh-ink);font:16px/1.52 Inter,Arial,sans-serif}
 .hoh-craft-page img{display:block;width:100%;object-fit:cover;background:var(--hoh-cream)}
 .hoh-craft-page figure{margin:0}
 .hoh-craft-page figcaption{font-size:.8rem;color:var(--hoh-muted);padding-top:.5rem}
-.hoh-main{width:100%;max-width:none;margin:0 auto}
+.hoh-main{width:100%;max-width:var(--hoh-page-width);margin:0 auto}
 .hoh-craft-page a{color:var(--hoh-green);text-underline-offset:4px}
 .hoh-craft-page a:focus-visible{outline:3px solid #a65b37;outline-offset:4px}
 .hoh-craft-page p{margin:.36rem 0 .8rem;color:var(--hoh-muted)}
@@ -329,7 +329,7 @@
 .hoh-craft-page h2{font-size:clamp(2.1rem,4vw,3.5rem);letter-spacing:-.025em}
 .hoh-craft-page h3{font-size:1.55rem}
 .hoh-label{font-size:.74rem;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--hoh-green);margin-bottom:.45rem}
-.hoh-chapter{padding:1.35rem clamp(22px,3vw,48px) 1.35rem}
+.hoh-chapter{padding:1.35rem 1rem 1.35rem}
 .hoh-first{padding-top:1.25rem}
 .hoh-section{margin-top:2.5rem}
 .hoh-intro{margin-bottom:1.3rem}
@@ -380,11 +380,11 @@
 .hoh-empty-product .hoh-image-placeholder{aspect-ratio:4/5}
 .hoh-rule{border-top:1px solid var(--hoh-line);padding-top:2.1rem;margin-top:2.8rem}
 @media(max-width:900px){
-  .hoh-chapter{padding-left:22px;padding-right:22px}
+  .hoh-chapter{padding-left:.9rem;padding-right:.9rem}
   .hoh-craft-page h1{font-size:clamp(2.8rem,8vw,5rem)}
 }
 @media(max-width:620px){
-  .hoh-chapter{padding:1.1rem 14px 1rem}
+  .hoh-chapter{padding:1.1rem .75rem 1rem}
   .hoh-first{padding-top:.8rem}
   .hoh-section{margin-top:2rem}
   .hoh-grid3{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
@@ -410,7 +410,7 @@
   .hoh-rule{padding-top:1.5rem;margin-top:2rem}
 }
 @media(max-width:380px){
-  .hoh-chapter{padding-left:12px;padding-right:12px}
+  .hoh-chapter{padding-left:.65rem;padding-right:.65rem}
   .hoh-grid3{gap:.5rem}
   .hoh-grid3 .hoh-choice{padding:.75rem .65rem}
   .hoh-fit{grid-template-columns:1fr}
@@ -787,6 +787,12 @@
       "id": "finish_button",
       "label": "Closing button label",
       "default": "Browse Best Sellers"
+    },
+    {
+      "type": "url",
+      "id": "finish_button_url",
+      "label": "Closing button link",
+      "info": "Choose the destination for the Find your next piece button."
     },
     {
       "type": "header",
