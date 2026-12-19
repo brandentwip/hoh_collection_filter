@@ -293,8 +293,14 @@
 .hoh-story h3{margin:.65rem 0 .45rem}
 .hoh-story p{font-size:.95rem}
 .hoh-values .hoh-principles article{padding:1rem 0;border-top:1px solid var(--hoh-line)}
-.hoh-values .hoh-principles strong{display:block;color:var(--hoh-green);margin-bottom:.25rem}
-.hoh-styling img,.hoh-styling .hoh-image-placeholder{aspect-ratio:1.95}
+.hoh-values .hoh-principles strong{display:block;color:var(--hoh-green);margin-bottom:.25rem;font:600 1rem/1.5 Inter,Arial,sans-serif}
+.hoh-values .hoh-principles p{font:400 1rem/1.52 Inter,Arial,sans-serif;margin:.25rem 0 0;color:var(--hoh-muted)}
+.hoh-styling{gap:1.35rem}
+.hoh-styling img,.hoh-styling .hoh-image-placeholder{aspect-ratio:1.95;width:100%;height:auto}
+.hoh-craft-page section[aria-labelledby^="hoh-styling-title"] > h2{font-size:clamp(2.7rem,5.1vw,5.2rem);line-height:1.04;letter-spacing:-.035em;margin-bottom:.65rem}
+.hoh-craft-page section[aria-labelledby^="hoh-styling-title"] > .hoh-intro{font-size:clamp(1rem,1.35vw,1.35rem);line-height:1.45;margin-bottom:1.55rem}
+.hoh-styling figcaption{font-size:clamp(.95rem,1.15vw,1.2rem);line-height:1.45;padding-top:.65rem;color:var(--hoh-muted)}
+.hoh-styling figcaption strong{font-weight:500;color:var(--hoh-ink)}
 .hoh-fit img,.hoh-fit .hoh-image-placeholder{aspect-ratio:1.4;object-position:center 35%}
 .hoh-choice{border:1px solid var(--hoh-line);padding:.9rem .75rem;color:var(--hoh-ink)!important;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-size:1.23rem;display:block}
 .hoh-choice small{display:block;font:.76rem/1.3 Inter,Arial,sans-serif;color:var(--hoh-green);margin-top:.28rem}
@@ -311,7 +317,7 @@
 .hoh-finish h2{font-size:clamp(2rem,4vw,3rem)}
 .hoh-image-placeholder{display:flex;align-items:center;justify-content:center;padding:1rem;background:var(--hoh-cream);color:var(--hoh-muted);font-size:.85rem;text-align:center;min-height:120px}
 .hoh-empty-product .hoh-image-placeholder{aspect-ratio:4/5}
-.hoh-rule{border-top:1px solid var(--hoh-line);padding-top:1.5rem}
+.hoh-rule{border-top:1px solid var(--hoh-line);padding-top:2.1rem;margin-top:2.8rem}
 @media(max-width:620px){
   .hoh-chapter{padding:1.35rem 1.05rem 2.15rem}
   .hoh-first{padding-top:1.15rem}
@@ -320,7 +326,11 @@
   .hoh-shop>p,.hoh-shop .hoh-more,.hoh-product p{font-size:.78rem}
   .hoh-story h3{font-size:1.12rem}
   .hoh-story p{font-size:.81rem}
+  .hoh-styling{gap:.54rem}
+  .hoh-craft-page section[aria-labelledby^="hoh-styling-title"] > h2{font-size:clamp(2rem,8vw,3rem)}
+  .hoh-craft-page section[aria-labelledby^="hoh-styling-title"] > .hoh-intro{font-size:.9rem;margin-bottom:1rem}
   .hoh-styling img,.hoh-styling .hoh-image-placeholder{aspect-ratio:1.55}
+  .hoh-styling figcaption{font-size:.78rem;line-height:1.4;padding-top:.45rem}
   .hoh-fit img,.hoh-fit .hoh-image-placeholder{aspect-ratio:1.02}
   .hoh-choice{font-size:1.05rem;padding:.65rem .35rem}
   .hoh-choice small{font-size:.65rem}
@@ -895,13 +905,25 @@
           "type": "detail"
         },
         {
-          "type": "principle"
+          "type": "principle",
+          "settings": {
+            "title": "Made in small batches",
+            "text": "We make fewer pieces of each style so there’s time to pay attention to the details."
+          }
         },
         {
-          "type": "principle"
+          "type": "principle",
+          "settings": {
+            "title": "Comfort starts with the fabric",
+            "text": "We consider feel, weight and movement when choosing fabric for a style."
+          }
         },
         {
-          "type": "principle"
+          "type": "principle",
+          "settings": {
+            "title": "Fit is personal",
+            "text": "Need a different length, sleeve or neckline? Ask us what can be adjusted on the piece you’re considering."
+          }
         },
         {
           "type": "styling"
