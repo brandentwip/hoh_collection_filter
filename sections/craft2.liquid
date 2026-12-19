@@ -264,15 +264,31 @@
         <div class="hoh-label">{{ section.settings.collections_label | escape }}</div>
         <h2 id="hoh-collections-title-{{ section.id }}">{{ section.settings.collections_heading | escape }}</h2>
         <p class="hoh-intro">{{ section.settings.collections_intro | escape }}</p>
-        <div class="hoh-grid3">
+        <div class="hoh-grid3 hoh-collection-links">
+          {% assign collection_link_count = 0 %}
           {% for block in section.blocks %}
             {% if block.type == 'collection_link' %}
-              <a class="hoh-choice" href="{{ block.settings.url | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+              {% assign collection_link_count = collection_link_count | plus: 1 %}
+              <a class="hoh-choice" href="{% if block.settings.collection != blank %}{{ block.settings.collection.url }}{% else %}{{ block.settings.url | default: routes.all_products_collection_url }}{% endif %}" {{ block.shopify_attributes }}>
                 {{ block.settings.title | escape }}
                 <small>{{ block.settings.subtitle | escape }}</small>
               </a>
             {% endif %}
           {% endfor %}
+          {% if collection_link_count == 0 %}
+            {% for i in (1..3) %}
+              {% capture collection_key %}collection_{{ i }}{% endcapture %}
+              {% capture collection_title_key %}collection_title_{{ i }}{% endcapture %}
+              {% capture collection_subtitle_key %}collection_subtitle_{{ i }}{% endcapture %}
+              {% assign selected_collection = section.settings[collection_key] %}
+              {% assign collection_title = section.settings[collection_title_key] %}
+              {% assign collection_subtitle = section.settings[collection_subtitle_key] %}
+              <a class="hoh-choice" href="{% if selected_collection != blank %}{{ selected_collection.url }}{% else %}{{ routes.all_products_collection_url }}{% endif %}">
+                {{ collection_title | escape }}
+                <small>{{ collection_subtitle | escape }}</small>
+              </a>
+            {% endfor %}
+          {% endif %}
         </div>
       </section>
       <section class="hoh-finish">
@@ -346,8 +362,9 @@
 .hoh-styling figcaption{font-size:clamp(.95rem,1.15vw,1.2rem);line-height:1.45;padding-top:.55rem;color:var(--hoh-muted)}
 .hoh-styling figcaption strong{font-weight:500;color:var(--hoh-ink)}
 .hoh-fit img,.hoh-fit .hoh-image-placeholder{aspect-ratio:1.4;object-position:center 35%}
-.hoh-choice{border:1px solid var(--hoh-line);padding:.9rem .75rem;color:var(--hoh-ink)!important;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-size:1.23rem;display:block}
-.hoh-choice small{display:block;font:.76rem/1.3 Inter,Arial,sans-serif;color:var(--hoh-green);margin-top:.28rem}
+.hoh-collection-links{gap:1.15rem;margin-top:.15rem;margin-bottom:2.2rem}
+.hoh-choice{border:1px solid var(--hoh-line);padding:1.05rem 1rem;color:var(--hoh-ink)!important;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.35rem,1.8vw,1.65rem);line-height:1.25;min-height:126px;display:flex;flex-direction:column;justify-content:center}
+.hoh-choice small{display:block;font:400 clamp(.9rem,1.1vw,1.05rem)/1.4 Inter,Arial,sans-serif;color:var(--hoh-green);margin-top:.35rem}
 .hoh-pad{margin-top:1rem}
 .hoh-helpbox{background:#e9eee7;padding:clamp(1.5rem,2.8vw,2.4rem)}
 .hoh-contact article{padding:clamp(1.25rem,2vw,1.9rem);background:#fffefa;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:100%}
@@ -357,7 +374,7 @@
 .hoh-wa-icon svg{width:100%;height:100%;fill:none;stroke:var(--hoh-green);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .hoh-warn{padding:.8rem 1rem;border:1px dashed #c0392b;color:#c0392b!important}
 .hoh-fine{font-size:.78rem;margin-top:1rem!important}
-.hoh-finish{text-align:center;background:var(--hoh-warm);padding:1.6rem 1rem}
+.hoh-finish{text-align:center;background:var(--hoh-warm);padding:2.1rem 1rem;margin-top:0}
 .hoh-finish h2{font-size:clamp(2rem,4vw,3rem)}
 .hoh-image-placeholder{display:flex;align-items:center;justify-content:center;padding:1rem;background:var(--hoh-cream);color:var(--hoh-muted);font-size:.85rem;text-align:center;min-height:120px}
 .hoh-empty-product .hoh-image-placeholder{aspect-ratio:4/5}
@@ -764,6 +781,61 @@
     {
       "type": "header",
       "content": "Page colours and width"
+    },
+    {
+      "type": "header",
+      "content": "Collection cards — fallback"
+    },
+    {
+      "type": "collection",
+      "id": "collection_1",
+      "label": "Tops & Shirts collection"
+    },
+    {
+      "type": "text",
+      "id": "collection_title_1",
+      "label": "Card 1 title",
+      "default": "Tops & Shirts"
+    },
+    {
+      "type": "text",
+      "id": "collection_subtitle_1",
+      "label": "Card 1 subtitle",
+      "default": "Explore tops and shirts"
+    },
+    {
+      "type": "collection",
+      "id": "collection_2",
+      "label": "Co-ords collection"
+    },
+    {
+      "type": "text",
+      "id": "collection_title_2",
+      "label": "Card 2 title",
+      "default": "Co-ords"
+    },
+    {
+      "type": "text",
+      "id": "collection_subtitle_2",
+      "label": "Card 2 subtitle",
+      "default": "Explore matching sets"
+    },
+    {
+      "type": "collection",
+      "id": "collection_3",
+      "label": "Monochrome collection"
+    },
+    {
+      "type": "text",
+      "id": "collection_title_3",
+      "label": "Card 3 title",
+      "default": "Monochrome"
+    },
+    {
+      "type": "text",
+      "id": "collection_subtitle_3",
+      "label": "Card 3 subtitle",
+      "default": "Explore the colour edit"
     },
     {
       "type": "range",
