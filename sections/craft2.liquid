@@ -228,14 +228,6 @@
           <div class="hoh-grid2 hoh-contact">
             {% for block in wa_options %}
               <article {{ block.shopify_attributes }}>
-                <div class="hoh-wa-icon" aria-hidden="true">
-                  {% case block.settings.icon %}
-                    {% when 'needle' %}<svg viewBox="0 0 54 54"><path d="M14 42 40 12M14 42C8 36 18 30 12 24"/></svg>
-                    {% when 'chat' %}<svg viewBox="0 0 54 54"><path d="M10 14h34v22H26l-10 9v-9h-6zM18 22h18M18 29h12"/></svg>
-                    {% when 'ruler' %}<svg viewBox="0 0 54 54"><rect x="8" y="20" width="38" height="14" rx="2"/><path d="M15 20v7m7-7v5m7-5v7m7-7v5m7-5v7"/></svg>
-                    {% when 'gift' %}<svg viewBox="0 0 54 54"><rect x="10" y="22" width="34" height="22"/><path d="M8 16h38v6H8zM27 16v28M27 16c-7-10-15-4 0 0 15-4 7-10 0 0"/></svg>
-                  {% endcase %}
-                </div>
                 <h3>{{ block.settings.title | escape }}</h3>
                 <p>{{ block.settings.text | escape }}</p>
                 {% if wa_number != blank %}
@@ -244,9 +236,24 @@
               </article>
             {% endfor %}
           </div>
-        {% elsif wa_number != blank %}
-          <div class="hoh-pad">
-            <a class="hoh-btn hoh-btn-secondary hoh-wa-link" data-hoh-wa data-message="{{ section.settings.default_message | escape }}" href="https://wa.me/{{ wa_number }}?text={{ section.settings.default_message | url_encode }}" target="_blank" rel="noopener noreferrer">{{ section.settings.default_button_label | escape }}</a>
+        {% else %}
+          <div class="hoh-grid2 hoh-contact">
+            <article>
+              <h3>Ask about size or fabric</h3>
+              <p>Send the product name and what you’d like to know.</p>
+              {% assign size_message = "Hi! I'd like to ask about the size or fabric of a piece." %}
+              {% if wa_number != blank %}
+                <a class="hoh-btn hoh-btn-secondary hoh-wa-link" data-hoh-wa data-message="{{ size_message | escape }}" href="https://wa.me/{{ wa_number }}?text={{ size_message | url_encode }}" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+              {% endif %}
+            </article>
+            <article>
+              <h3>Ask about a change</h3>
+              <p>Tell us the piece and the adjustment you have in mind.</p>
+              {% assign change_message = "Hi! I'd like to ask about customising a piece." %}
+              {% if wa_number != blank %}
+                <a class="hoh-btn hoh-btn-secondary hoh-wa-link" data-hoh-wa data-message="{{ change_message | escape }}" href="https://wa.me/{{ wa_number }}?text={{ change_message | url_encode }}" target="_blank" rel="noopener noreferrer">Ask about customising</a>
+              {% endif %}
+            </article>
           </div>
         {% endif %}
         {% if section.settings.whatsapp_note != blank %}<p class="hoh-fine">{{ section.settings.whatsapp_note | escape }}</p>{% endif %}
@@ -342,10 +349,10 @@
 .hoh-choice{border:1px solid var(--hoh-line);padding:.9rem .75rem;color:var(--hoh-ink)!important;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-size:1.23rem;display:block}
 .hoh-choice small{display:block;font:.76rem/1.3 Inter,Arial,sans-serif;color:var(--hoh-green);margin-top:.28rem}
 .hoh-pad{margin-top:1rem}
-.hoh-helpbox{background:var(--hoh-cream);padding:1.25rem}
-.hoh-contact article{padding:1rem;background:var(--hoh-paper);min-width:0}
-.hoh-contact h3{font-size:1.35rem}
-.hoh-contact .hoh-btn{margin-top:.3rem}
+.hoh-helpbox{background:#e9eee7;padding:clamp(1.5rem,2.8vw,2.4rem)}
+.hoh-contact article{padding:clamp(1.25rem,2vw,1.9rem);background:#fffefa;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:100%}
+.hoh-contact h3{font-size:clamp(1.55rem,2.2vw,2rem);margin:0 0 .45rem}
+.hoh-contact .hoh-btn{margin-top:1rem;padding:.85rem 1.2rem;font-size:clamp(1rem,1.35vw,1.25rem);font-weight:500}
 .hoh-wa-icon{width:34px;height:34px;margin-bottom:.5rem}
 .hoh-wa-icon svg{width:100%;height:100%;fill:none;stroke:var(--hoh-green);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .hoh-warn{padding:.8rem 1rem;border:1px dashed #c0392b;color:#c0392b!important}
@@ -371,7 +378,7 @@
   .hoh-fit img,.hoh-fit .hoh-image-placeholder{aspect-ratio:1.02}
   .hoh-choice{font-size:1.05rem;padding:.65rem .35rem}
   .hoh-choice small{font-size:.65rem}
-  .hoh-contact{grid-template-columns:1fr}
+  .hoh-contact{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
   .hoh-shop .hoh-shophead{display:block}
   .hoh-hero{gap:.36rem}
 }
