@@ -1,243 +1,969 @@
 {% comment %}
-  Our Craft — refreshed full-page section based on the approved client prototype.
-  Add as sections/our-craft-v2.liquid and use it on the existing /pages/our-craft page.
-  The theme's global header and footer remain in place; the internal handoff notes from
-  the prototype are intentionally excluded from the storefront.
+  Haus of Handmade — Our Craft page.
+  Full-page Shopify section rebuilt against the supplied "HoH Our Craft - Full Prototype.html".
+  Theme header, navigation and footer are intentionally left to the Shopify theme.
+  Internal-only handoff notes from the prototype are intentionally excluded.
 {% endcomment %}
 
-<section id="our-craft-{{ section.id }}" class="hoh-craft">
-  {% assign hero_image = section.settings.hero_image %}
-  <div class="hc-hero">
-    {% if hero_image != blank %}
-      {{ hero_image | image_url: width: 2400 | image_tag: class: 'hc-hero__image', widths: '900, 1200, 1600, 2000, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high' }}
-    {% else %}
-      <div class="hc-placeholder">Add the approved hero image in this section’s settings.</div>
-    {% endif %}
-    <div class="hc-hero__shade"></div>
-    <div class="hc-hero__content">
-      {% if section.settings.hero_eyebrow != blank %}<p class="hc-kicker">{{ section.settings.hero_eyebrow | escape }}</p>{% endif %}
-      <h1>{{ section.settings.hero_heading | escape }}</h1>
-      {% if section.settings.hero_text != blank %}<p>{{ section.settings.hero_text | escape }}</p>{% endif %}
-      <a class="hc-button" href="#pieces-{{ section.id }}">{{ section.settings.hero_button | escape }}</a>
-    </div>
-    <span class="hc-hero__note">{{ section.settings.hero_note | escape }}</span>
-  </div>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 
-  <div class="hc-section hc-shop" id="pieces-{{ section.id }}">
-    <div class="hc-section__head">
-      <div><p class="hc-kicker">{{ section.settings.products_eyebrow | escape }}</p><h2>{{ section.settings.products_heading | escape }}</h2></div>
-      <p>{{ section.settings.products_intro | escape }}</p>
-    </div>
-    <div class="hc-products">
-      {% for i in (1..3) %}
-        {% capture product_key %}product_{{ i }}{% endcapture %}
-        {% assign product = section.settings[product_key] %}
-        {% if product != blank %}
-          <article class="hc-product">
-            <a class="hc-product__image" href="{{ product.url }}">
-              {% if product.featured_image %}
-                {{ product.featured_image | image_url: width: 1100 | image_tag: widths: '500, 750, 900, 1100', sizes: '(min-width: 900px) 33vw, 90vw', loading: 'lazy', alt: product.title }}
-              {% endif %}
-              <span>View piece <span aria-hidden="true">↗</span></span>
-            </a>
-            <div class="hc-product__meta"><div><h3><a href="{{ product.url }}">{{ product.title | escape }}</a></h3><p>{{ product.type | default: section.settings.product_fallback_label | escape }}</p></div><strong>{{ product.price | money }}</strong></div>
-          </article>
-        {% elsif request.design_mode %}
-          <div class="hc-product hc-product--empty"><div class="hc-placeholder">Choose product {{ i }}</div><p>Set product {{ i }} in the section settings.</p></div>
-        {% endif %}
-      {% endfor %}
-    </div>
-    {% if section.settings.best_sellers_url != blank %}<a class="hc-text-link" href="{{ section.settings.best_sellers_url }}">{{ section.settings.best_sellers_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
-  </div>
+{%- assign wa_number = section.settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | strip -%}
+{%- assign wa_options = section.blocks | where: 'type', 'whatsapp_option' -%}
 
-  <div class="hc-section hc-details">
-    <div class="hc-section__head">
-      <div><p class="hc-kicker">{{ section.settings.details_eyebrow | escape }}</p><h2>{{ section.settings.details_heading | escape }}</h2></div>
-      <p>{{ section.settings.details_intro | escape }}</p>
-    </div>
-    <div class="hc-story-grid">
-      {% for block in section.blocks %}
-        {% if block.type == 'detail' %}
-          <article class="hc-story" {{ block.shopify_attributes }}>
-            {% if block.settings.image != blank %}
-              <div class="hc-story__image">{{ block.settings.image | image_url: width: 1100 | image_tag: widths: '500, 750, 900, 1100', sizes: '(min-width: 900px) 33vw, 90vw', loading: 'lazy', alt: block.settings.title }}</div>
-            {% else %}<div class="hc-placeholder">Add a detail image</div>{% endif %}
-            <div class="hc-story__copy"><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><div><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></div></div>
-          </article>
-        {% endif %}
-      {% endfor %}
-    </div>
-  </div>
-
-  <div class="hc-values">
-    <div class="hc-values__intro"><p class="hc-kicker">{{ section.settings.values_eyebrow | escape }}</p><h2>{{ section.settings.values_heading | escape }}</h2></div>
-    <div class="hc-values__list">
-      {% for block in section.blocks %}
-        {% if block.type == 'value' %}
-          <article {{ block.shopify_attributes }}><span>—</span><div><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></div></article>
-        {% endif %}
-      {% endfor %}
-    </div>
-  </div>
-
-  <div class="hc-section hc-styling">
-    <div class="hc-section__head">
-      <div><p class="hc-kicker">{{ section.settings.styling_eyebrow | escape }}</p><h2>{{ section.settings.styling_heading | escape }}</h2></div>
-      <p>{{ section.settings.styling_intro | escape }}</p>
-    </div>
-    <div class="hc-style-grid">
-      {% for block in section.blocks %}
-        {% if block.type == 'style' %}
-          <article class="hc-style-card" {{ block.shopify_attributes }}>
-            {% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 1200 | image_tag: widths: '600, 900, 1200', sizes: '(min-width: 900px) 33vw, 90vw', loading: 'lazy', alt: block.settings.title }}{% else %}<div class="hc-placeholder">Add styling image</div>{% endif %}
-            <div><span>{{ block.settings.label | escape }}</span><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></div>
-          </article>
-        {% endif %}
-      {% endfor %}
-    </div>
-  </div>
-
-  <div class="hc-section hc-fit" id="fit-{{ section.id }}">
-    <div class="hc-section__head">
-      <div><p class="hc-kicker">{{ section.settings.fit_eyebrow | escape }}</p><h2>{{ section.settings.fit_heading | escape }}</h2></div>
-      <div><p>{{ section.settings.fit_intro | escape }}</p>{% if section.settings.fit_link != blank %}<a class="hc-text-link" href="{{ section.settings.fit_link }}">{{ section.settings.fit_link_label | escape }} ↗</a>{% endif %}</div>
-    </div>
-    <div class="hc-fit-grid">
-      {% for block in section.blocks %}
-        {% if block.type == 'fit' %}
-          <figure {{ block.shopify_attributes }}>
-            {% if block.settings.image != blank %}{{ block.settings.image | image_url: width: 1200 | image_tag: widths: '600, 900, 1200', sizes: '(min-width: 900px) 33vw, 90vw', loading: 'lazy', alt: block.settings.label }}{% else %}<div class="hc-placeholder">Add fit image</div>{% endif %}
-            <figcaption>{{ block.settings.label | escape }}</figcaption>
+<div class="hoh-craft-page" id="hoh-craft-{{ section.id }}" style="
+  --hoh-paper: {{ section.settings.paper_color }};
+  --hoh-ink: {{ section.settings.ink_color }};
+  --hoh-muted: {{ section.settings.muted_color }};
+  --hoh-green: {{ section.settings.green_color }};
+  --hoh-cream: {{ section.settings.cream_color }};
+  --hoh-line: {{ section.settings.line_color }};
+  --hoh-warm: {{ section.settings.warm_color }};
+  --hoh-page-width: {{ section.settings.page_width }}px;
+">
+  <main class="hoh-main">
+    <!-- Opening / two-image hero -->
+    <div class="hoh-chapter hoh-first">
+      <section aria-labelledby="hoh-title-{{ section.id }}">
+        <div class="hoh-hero">
+          <figure>
+            {% if section.settings.opening_image_one != blank %}
+              {{ section.settings.opening_image_one | image_url: width: 1800 | image_tag: widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 750px) 58vw, 50vw', loading: 'eager', fetchpriority: 'high', alt: section.settings.opening_alt_one }}
+            {% else %}
+              <div class="hoh-image-placeholder">Select the workshop image</div>
+            {% endif %}
+            <figcaption>{{ section.settings.opening_caption_one | escape }}</figcaption>
           </figure>
-        {% endif %}
-      {% endfor %}
-    </div>
-  </div>
+          <figure>
+            {% if section.settings.opening_image_two != blank %}
+              {{ section.settings.opening_image_two | image_url: width: 1500 | image_tag: widths: '500, 750, 1000, 1250, 1500', sizes: '(min-width: 750px) 42vw, 50vw', loading: 'eager', alt: section.settings.opening_alt_two }}
+            {% else %}
+              <div class="hoh-image-placeholder">Select the featured look image</div>
+            {% endif %}
+            <figcaption>{{ section.settings.opening_caption_two | escape }}</figcaption>
+          </figure>
+        </div>
+        <div class="hoh-label">{{ section.settings.opening_label | escape }}</div>
+        <h1 id="hoh-title-{{ section.id }}">{{ section.settings.opening_heading | escape }}</h1>
+        <p class="hoh-intro">{{ section.settings.opening_intro | escape }}</p>
+        <a class="hoh-btn" href="#hoh-pieces-{{ section.id }}">{{ section.settings.opening_button | escape }}</a>
+      </section>
 
-  <div class="hc-help" id="help-{{ section.id }}">
-    <div class="hc-help__intro"><p class="hc-kicker">{{ section.settings.help_eyebrow | escape }}</p><h2>{{ section.settings.help_heading | escape }}</h2><p>{{ section.settings.help_text | escape }}</p></div>
-    <div class="hc-help__cards">
-      <article><h3>{{ section.settings.help_one_title | escape }}</h3><p>{{ section.settings.help_one_text | escape }}</p><a class="hc-button hc-button--light" href="https://wa.me/{{ section.settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' }}?text={{ section.settings.help_one_message | url_encode }}" target="_blank" rel="noopener">{{ section.settings.help_one_button | escape }} ↗</a></article>
-      <article><h3>{{ section.settings.help_two_title | escape }}</h3><p>{{ section.settings.help_two_text | escape }}</p><a class="hc-button hc-button--light" href="https://wa.me/{{ section.settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' }}?text={{ section.settings.help_two_message | url_encode }}" target="_blank" rel="noopener">{{ section.settings.help_two_button | escape }} ↗</a></article>
-    </div>
-  </div>
-
-  <div class="hc-section hc-collections">
-    <div class="hc-section__head"><div><p class="hc-kicker">{{ section.settings.collections_eyebrow | escape }}</p><h2>{{ section.settings.collections_heading | escape }}</h2></div><p>{{ section.settings.collections_intro | escape }}</p></div>
-    <div class="hc-collection-grid">
-      {% for block in section.blocks %}
-        {% if block.type == 'collection_link' %}
-          <a href="{{ block.settings.url | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}><span>{{ block.settings.title | escape }}</span><small>{{ block.settings.subtitle | escape }}</small><b aria-hidden="true">↗</b></a>
+      <!-- Featured products -->
+      <section class="hoh-section hoh-shop" id="hoh-pieces-{{ section.id }}" aria-labelledby="hoh-piece-title-{{ section.id }}">
+        <div class="hoh-shophead">
+          <div>
+            <div class="hoh-label">{{ section.settings.shop_label | escape }}</div>
+            <h2 id="hoh-piece-title-{{ section.id }}">{{ section.settings.shop_heading | escape }}</h2>
+          </div>
+        </div>
+        <p>{{ section.settings.shop_intro | escape }}</p>
+        <div class="hoh-grid3">
+          {% for i in (1..3) %}
+            {% capture product_key %}product_{{ i }}{% endcapture %}
+            {% assign featured_product = section.settings[product_key] %}
+            {% if featured_product != blank %}
+              <article class="hoh-product">
+                {% capture product_image_key %}product_image_{{ i }}{% endcapture %}
+                {% assign product_image_override = section.settings[product_image_key] %}
+                <a class="hoh-photo" href="{{ featured_product.url }}">
+                  {% if product_image_override != blank %}
+                    {{ product_image_override | image_url: width: 1000 | image_tag: widths: '400, 600, 800, 1000', sizes: '(min-width: 750px) 33vw, 33vw', loading: 'lazy', alt: featured_product.title }}
+                  {% elsif featured_product.featured_image != blank %}
+                    {{ featured_product.featured_image | image_url: width: 1000 | image_tag: widths: '400, 600, 800, 1000', sizes: '(min-width: 750px) 33vw, 33vw', loading: 'lazy', alt: featured_product.title }}
+                  {% endif %}
+                </a>
+                <a class="hoh-name" href="{{ featured_product.url }}">{{ featured_product.title | escape }}</a>
+                {% capture product_detail_key %}product_detail_{{ i }}{% endcapture %}
+                {% assign product_detail = section.settings[product_detail_key] %}
+                <p>{{ featured_product.price | money }}{% if product_detail != blank %} · {{ product_detail | escape }}{% endif %}</p>
+                <a class="hoh-more" href="{{ featured_product.url }}">{{ section.settings.product_link_label | escape }}</a>
+              </article>
+            {% elsif request.design_mode %}
+              <article class="hoh-product hoh-empty-product">
+                <div class="hoh-image-placeholder">Choose featured product {{ i }}</div>
+                <p>Select product {{ i }} in the section settings.</p>
+              </article>
+            {% endif %}
+          {% endfor %}
+        </div>
+        {% if section.settings.best_sellers_url != blank %}
+          <div class="hoh-pad"><a class="hoh-btn hoh-btn-secondary" href="{{ section.settings.best_sellers_url }}">{{ section.settings.best_sellers_label | escape }}</a></div>
         {% endif %}
-      {% endfor %}
+      </section>
     </div>
-  </div>
-  <div class="hc-finish"><p>{{ section.settings.finish_heading | escape }}</p><a class="hc-button" href="{{ section.settings.best_sellers_url }}">{{ section.settings.finish_button | escape }} ↗</a></div>
-</section>
+
+    <!-- Craft details and values -->
+    <div class="hoh-chapter">
+      <section aria-labelledby="hoh-details-title-{{ section.id }}">
+        <div class="hoh-label">{{ section.settings.details_label | escape }}</div>
+        <h2 id="hoh-details-title-{{ section.id }}">{{ section.settings.details_heading | escape }}</h2>
+        <p class="hoh-intro">{{ section.settings.details_intro | escape }}</p>
+        <div class="hoh-grid3">
+          {% assign detail_index = 0 %}
+          {% for block in section.blocks %}
+            {% if block.type == 'detail' %}
+              {% assign detail_index = detail_index | plus: 1 %}
+              <article class="hoh-story" {{ block.shopify_attributes }}>
+                {% if block.settings.image != blank %}
+                  {{ block.settings.image | image_url: width: 1000 | image_tag: widths: '400, 600, 800, 1000', sizes: '(min-width: 750px) 33vw, 100vw', loading: 'lazy', alt: block.settings.alt | default: block.settings.title }}
+                {% else %}
+                  <div class="hoh-image-placeholder">Add craft detail image</div>
+                {% endif %}
+                <h3>{{ block.settings.title | escape }}</h3>
+                <p>{{ block.settings.text | escape }}</p>
+              </article>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="hoh-section hoh-values" aria-labelledby="hoh-values-title-{{ section.id }}">
+        <div class="hoh-label">{{ section.settings.values_label | escape }}</div>
+        <h2 id="hoh-values-title-{{ section.id }}">{{ section.settings.values_heading | escape }}</h2>
+        <div class="hoh-principles">
+          {% for block in section.blocks %}
+            {% if block.type == 'principle' %}
+              <article {{ block.shopify_attributes }}>
+                <strong>{{ block.settings.title | escape }}</strong>
+                <p>{{ block.settings.text | escape }}</p>
+              </article>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+
+    <!-- Styling gallery and fit gallery -->
+    <div class="hoh-chapter">
+      <section aria-labelledby="hoh-styling-title-{{ section.id }}">
+        <div class="hoh-label">{{ section.settings.styling_label | escape }}</div>
+        <h2 id="hoh-styling-title-{{ section.id }}">{{ section.settings.styling_heading | escape }}</h2>
+        <p class="hoh-intro">{{ section.settings.styling_intro | escape }}</p>
+        <div class="hoh-grid3 hoh-styling">
+          {% for block in section.blocks %}
+            {% if block.type == 'styling' %}
+              <figure {{ block.shopify_attributes }}>
+                {% if block.settings.image != blank %}
+                  {{ block.settings.image | image_url: width: 1000 | image_tag: widths: '400, 600, 800, 1000', sizes: '(min-width: 750px) 33vw, 100vw', loading: 'lazy', alt: block.settings.alt | default: block.settings.title }}
+                {% else %}
+                  <div class="hoh-image-placeholder">Add styling image</div>
+                {% endif %}
+                <figcaption><strong>{{ block.settings.title | escape }}</strong><br>{{ block.settings.text | escape }}</figcaption>
+              </figure>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="hoh-section hoh-rule" id="hoh-fit-{{ section.id }}" aria-labelledby="hoh-fit-title-{{ section.id }}">
+        <div class="hoh-label">{{ section.settings.fit_label | escape }}</div>
+        <h2 id="hoh-fit-title-{{ section.id }}">{{ section.settings.fit_heading | escape }}</h2>
+        <p class="hoh-intro">{{ section.settings.fit_intro | escape }}</p>
+        <div class="hoh-grid3 hoh-fit">
+          {% for block in section.blocks %}
+            {% if block.type == 'fit' %}
+              <figure {{ block.shopify_attributes }}>
+                {% if block.settings.image != blank %}
+                  {{ block.settings.image | image_url: width: 1000 | image_tag: widths: '400, 600, 800, 1000', sizes: '(min-width: 750px) 33vw, 100vw', loading: 'lazy', alt: block.settings.alt | default: block.settings.title }}
+                {% else %}
+                  <div class="hoh-image-placeholder">Add fit image</div>
+                {% endif %}
+                <figcaption>{{ block.settings.title | escape }}</figcaption>
+              </figure>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="hoh-pad"><a class="hoh-btn hoh-btn-secondary" href="#hoh-help-{{ section.id }}">{{ section.settings.fit_button | escape }}</a></div>
+      </section>
+    </div>
+
+    <!-- WhatsApp help cards -->
+    <div class="hoh-chapter">
+      <section class="hoh-helpbox" id="hoh-help-{{ section.id }}" aria-labelledby="hoh-help-title-{{ section.id }}" data-append-page-link="{{ section.settings.include_page_link }}">
+        <div class="hoh-label">{{ section.settings.help_label | escape }}</div>
+        <h2 id="hoh-help-title-{{ section.id }}">{{ section.settings.help_heading | escape }}</h2>
+        <p class="hoh-intro">{{ section.settings.help_intro | escape }}</p>
+        {% if wa_number == blank and request.design_mode %}
+          <p class="hoh-warn">Add a WhatsApp number with country code in this section's settings (for example 918800103552).</p>
+        {% endif %}
+        {% if wa_options.size > 0 %}
+          <div class="hoh-grid2 hoh-contact">
+            {% for block in wa_options %}
+              <article {{ block.shopify_attributes }}>
+                <div class="hoh-wa-icon" aria-hidden="true">
+                  {% case block.settings.icon %}
+                    {% when 'needle' %}<svg viewBox="0 0 54 54"><path d="M14 42 40 12M14 42C8 36 18 30 12 24"/></svg>
+                    {% when 'chat' %}<svg viewBox="0 0 54 54"><path d="M10 14h34v22H26l-10 9v-9h-6zM18 22h18M18 29h12"/></svg>
+                    {% when 'ruler' %}<svg viewBox="0 0 54 54"><rect x="8" y="20" width="38" height="14" rx="2"/><path d="M15 20v7m7-7v5m7-5v7m7-7v5m7-5v7"/></svg>
+                    {% when 'gift' %}<svg viewBox="0 0 54 54"><rect x="10" y="22" width="34" height="22"/><path d="M8 16h38v6H8zM27 16v28M27 16c-7-10-15-4 0 0 15-4 7-10 0 0"/></svg>
+                  {% endcase %}
+                </div>
+                <h3>{{ block.settings.title | escape }}</h3>
+                <p>{{ block.settings.text | escape }}</p>
+                {% if wa_number != blank %}
+                  <a class="hoh-btn hoh-btn-secondary hoh-wa-link" data-hoh-wa data-message="{{ block.settings.message | escape }}" href="https://wa.me/{{ wa_number }}?text={{ block.settings.message | url_encode }}" target="_blank" rel="noopener noreferrer">{{ block.settings.button_label | escape }}</a>
+                {% endif %}
+              </article>
+            {% endfor %}
+          </div>
+        {% elsif wa_number != blank %}
+          <div class="hoh-pad">
+            <a class="hoh-btn hoh-btn-secondary hoh-wa-link" data-hoh-wa data-message="{{ section.settings.default_message | escape }}" href="https://wa.me/{{ wa_number }}?text={{ section.settings.default_message | url_encode }}" target="_blank" rel="noopener noreferrer">{{ section.settings.default_button_label | escape }}</a>
+          </div>
+        {% endif %}
+        {% if section.settings.whatsapp_note != blank %}<p class="hoh-fine">{{ section.settings.whatsapp_note | escape }}</p>{% endif %}
+      </section>
+
+      <!-- Collection links and closing CTA -->
+      <section class="hoh-section" aria-labelledby="hoh-collections-title-{{ section.id }}">
+        <div class="hoh-label">{{ section.settings.collections_label | escape }}</div>
+        <h2 id="hoh-collections-title-{{ section.id }}">{{ section.settings.collections_heading | escape }}</h2>
+        <p class="hoh-intro">{{ section.settings.collections_intro | escape }}</p>
+        <div class="hoh-grid3">
+          {% for block in section.blocks %}
+            {% if block.type == 'collection_link' %}
+              <a class="hoh-choice" href="{{ block.settings.url | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+                {{ block.settings.title | escape }}
+                <small>{{ block.settings.subtitle | escape }}</small>
+              </a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </section>
+      <section class="hoh-finish">
+        <h2>{{ section.settings.finish_heading | escape }}</h2>
+        <a class="hoh-btn" href="{{ section.settings.best_sellers_url }}">{{ section.settings.finish_button | escape }}</a>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('hoh-craft-{{ section.id }}');
+  if (!root) return;
+  var help = root.querySelector('.hoh-helpbox');
+  if (!help || help.getAttribute('data-append-page-link') !== 'true') return;
+  var pageUrl = window.location.href;
+  help.querySelectorAll('[data-hoh-wa]').forEach(function (link) {
+    var message = link.getAttribute('data-message') || '';
+    var number = '{{ wa_number }}';
+    link.href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(message + '\n' + pageUrl);
+  });
+})();
+</script>
 
 {% stylesheet %}
-.hoh-craft{--hc-ink:#24231f;--hc-muted:#77736d;--hc-paper:#f5f2ed;--hc-line:rgba(36,35,31,.16);--hc-pad:clamp(22px,5.2vw,84px);color:var(--hc-ink);background:#fff;font-family:var(--font-body-family,Arial,sans-serif);font-weight:400}
-.hoh-craft *{box-sizing:border-box}.hoh-craft h1,.hoh-craft h2,.hoh-craft h3,.hoh-craft p,.hoh-craft figure{margin:0}.hoh-craft a{color:inherit;text-decoration:none}.hoh-craft img{display:block;width:100%;height:100%;object-fit:cover}.hc-kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--hc-muted);margin-bottom:18px!important}
-.hc-hero{position:relative;min-height:min(760px,82vh);height:clamp(520px,68vw,760px);background:#c9c3b9;color:#fff;display:flex;align-items:flex-end;overflow:hidden}.hc-hero__image{position:absolute;inset:0}.hc-hero__shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.48),transparent 75%),linear-gradient(0deg,rgba(0,0,0,.22),transparent 45%)}.hc-hero__content{position:relative;z-index:1;padding:clamp(32px,7vw,100px);max-width:720px}.hc-hero .hc-kicker{color:rgba(255,255,255,.78)}.hc-hero h1{font-family:var(--font-heading-family,Georgia,serif);font-size:clamp(54px,9vw,112px);font-weight:400;line-height:.98;letter-spacing:-.045em;margin-bottom:22px}.hc-hero__content>p:not(.hc-kicker){font-size:14px;line-height:1.8;max-width:430px;margin-bottom:28px}.hc-hero__note{position:absolute;right:var(--hc-pad);bottom:32px;z-index:1;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.8)}
-.hc-button{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:15px 22px;background:var(--hc-ink);color:#fff!important;font-size:10px;letter-spacing:.13em;text-transform:uppercase;border:1px solid var(--hc-ink);transition:background .2s,color .2s}.hc-button:hover{background:transparent;color:var(--hc-ink)!important}.hc-hero .hc-button{background:#fff;color:var(--hc-ink)!important;border-color:#fff}.hc-hero .hc-button:hover{background:transparent;color:#fff!important}
-.hc-section{padding:clamp(68px,9vw,130px) var(--hc-pad)}.hc-section__head{display:grid;grid-template-columns:1fr minmax(240px,430px);gap:40px;align-items:end;margin-bottom:42px}.hc-section__head h2,.hc-values h2,.hc-help h2{font-family:var(--font-heading-family,Georgia,serif);font-size:clamp(36px,5vw,64px);font-weight:400;line-height:1.04;letter-spacing:-.035em}.hc-section__head>p,.hc-section__head>div>p:not(.hc-kicker){font-size:13px;line-height:1.85;color:var(--hc-muted);max-width:450px}
-.hc-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.hc-product__image{height:clamp(300px,42vw,570px);position:relative;display:block;background:var(--hc-paper);overflow:hidden}.hc-product__image img{transition:transform .6s}.hc-product__image:hover img{transform:scale(1.035)}.hc-product__image>span{position:absolute;bottom:14px;right:14px;background:#fff;padding:12px 15px;font-size:9px;letter-spacing:.12em;text-transform:uppercase}.hc-product__meta{display:flex;justify-content:space-between;gap:15px;padding-top:17px}.hc-product__meta h3{font-size:13px;font-weight:500}.hc-product__meta p{font-size:11px;color:var(--hc-muted);margin-top:6px}.hc-product__meta strong{font-size:12px;font-weight:400;white-space:nowrap}.hc-text-link{display:inline-flex;gap:14px;align-items:center;margin-top:30px;padding-bottom:7px;border-bottom:1px solid var(--hc-ink);font-size:10px;letter-spacing:.13em;text-transform:uppercase}
-.hc-story-grid,.hc-style-grid,.hc-fit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.hc-story__image{height:clamp(250px,32vw,440px);background:var(--hc-paper)}.hc-story__copy{display:grid;grid-template-columns:28px 1fr;gap:10px;padding-top:17px}.hc-story__copy>span{font-size:10px;color:var(--hc-muted)}.hc-story h3,.hc-style-card h3{font-family:var(--font-heading-family,Georgia,serif);font-size:23px;font-weight:400}.hc-story p,.hc-style-card p{font-size:12px;line-height:1.75;color:var(--hc-muted);margin-top:8px}
-.hc-values{padding:clamp(65px,8vw,110px) var(--hc-pad);background:var(--hc-paper);display:grid;grid-template-columns:1fr 1fr;gap:8vw}.hc-values__list article{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:22px 0;border-bottom:1px solid var(--hc-line)}.hc-values__list article:first-child{padding-top:0}.hc-values__list article>span{color:var(--hc-muted)}.hc-values h3{font-size:14px;font-weight:500}.hc-values p{font-size:12px;line-height:1.8;color:var(--hc-muted);margin-top:7px}
-.hc-style-card{background:var(--hc-paper)}.hc-style-card>img,.hc-style-card>.hc-placeholder{height:clamp(280px,36vw,470px)}.hc-style-card>div:last-child{padding:20px}.hc-style-card>div>span{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--hc-muted)}.hc-style-card h3{margin-top:10px}
-.hc-fit{border-top:1px solid var(--hc-line)}.hc-fit-grid figure img,.hc-fit-grid figure .hc-placeholder{height:clamp(280px,38vw,500px)}.hc-fit-grid figcaption{font-size:11px;letter-spacing:.06em;padding-top:13px}
-.hc-help{background:#282722;color:#fff;padding:clamp(65px,8vw,110px) var(--hc-pad);display:grid;grid-template-columns:.85fr 1.15fr;gap:8vw}.hc-help .hc-kicker{color:#c4bdb2}.hc-help__intro>p:last-child{font-size:13px;line-height:1.85;color:#c4bdb2;max-width:410px;margin-top:20px}.hc-help__cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}.hc-help__cards article{border:1px solid rgba(255,255,255,.22);padding:26px;display:flex;flex-direction:column;align-items:flex-start}.hc-help__cards h3{font-family:var(--font-heading-family,Georgia,serif);font-size:24px;font-weight:400}.hc-help__cards p{font-size:12px;line-height:1.7;color:#c4bdb2;margin:10px 0 28px}.hc-button--light{margin-top:auto;background:#fff;border-color:#fff;color:var(--hc-ink)!important}.hc-button--light:hover{background:transparent;color:#fff!important}
-.hc-collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.hc-collection-grid a{position:relative;min-height:130px;background:var(--hc-paper);padding:25px;display:flex;flex-direction:column;justify-content:space-between}.hc-collection-grid a>span{font-family:var(--font-heading-family,Georgia,serif);font-size:25px}.hc-collection-grid small{font-size:10px;color:var(--hc-muted);letter-spacing:.05em}.hc-collection-grid b{position:absolute;right:22px;top:22px;font-weight:400}
-.hc-finish{background:var(--hc-paper);padding:clamp(55px,7vw,90px) var(--hc-pad);display:flex;justify-content:space-between;align-items:center;gap:25px}.hc-finish p{font-family:var(--font-heading-family,Georgia,serif);font-size:clamp(30px,4vw,48px)}
-.hc-placeholder{min-height:220px;background:#e9e5df;color:#777;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:12px}.hc-product--empty{background:var(--hc-paper)}.hc-product--empty p{padding:15px;font-size:12px;color:var(--hc-muted)}
-@media(max-width:749px){.hc-hero{height:76svh;min-height:540px}.hc-hero__content{padding:28px 24px 80px}.hc-hero h1{font-size:clamp(52px,15vw,78px)}.hc-hero__note{right:24px;bottom:20px}.hc-section{padding:68px 22px}.hc-section__head{grid-template-columns:1fr;gap:15px;margin-bottom:28px}.hc-products{grid-template-columns:1fr 1fr;gap:25px 12px}.hc-product:first-child{grid-column:1/-1}.hc-product__image{height:clamp(240px,90vw,480px)}.hc-product:not(:first-child) .hc-product__image{height:clamp(220px,65vw,340px)}.hc-product__meta{display:block}.hc-product__meta strong{display:block;margin-top:8px}.hc-story-grid,.hc-style-grid,.hc-fit-grid{grid-template-columns:1fr 1fr;gap:26px 12px}.hc-story:first-child,.hc-style-card:first-child{grid-column:1/-1}.hc-story__image{height:clamp(230px,72vw,380px)}.hc-values{grid-template-columns:1fr;gap:35px;padding:65px 22px}.hc-style-card>img,.hc-style-card>.hc-placeholder{height:clamp(230px,72vw,390px)}.hc-style-card>div:last-child{padding:14px}.hc-style-card h3{font-size:20px}.hc-fit-grid figure img,.hc-fit-grid figure .hc-placeholder{height:clamp(230px,70vw,370px)}.hc-help{grid-template-columns:1fr;gap:35px;padding:65px 22px}.hc-help__cards{grid-template-columns:1fr}.hc-help__cards article{padding:22px}.hc-collection-grid{grid-template-columns:1fr}.hc-collection-grid a{min-height:110px}.hc-finish{padding:55px 22px;align-items:flex-start;flex-direction:column}.hc-button{width:100%}}
+.hoh-craft-page,.hoh-craft-page *,.hoh-craft-page *::before,.hoh-craft-page *::after{box-sizing:border-box}
+.hoh-craft-page{background:var(--hoh-paper);color:var(--hoh-ink);font:16px/1.52 Inter,Arial,sans-serif}
+.hoh-craft-page img{display:block;width:100%;object-fit:cover;background:var(--hoh-cream)}
+.hoh-craft-page figure{margin:0}
+.hoh-craft-page figcaption{font-size:.8rem;color:var(--hoh-muted);padding-top:.5rem}
+.hoh-main{max-width:var(--hoh-page-width);margin:0 auto}
+.hoh-craft-page a{color:var(--hoh-green);text-underline-offset:4px}
+.hoh-craft-page a:focus-visible{outline:3px solid #a65b37;outline-offset:4px}
+.hoh-craft-page p{margin:.36rem 0 .8rem;color:var(--hoh-muted)}
+.hoh-craft-page h1,.hoh-craft-page h2,.hoh-craft-page h3{font-family:'Playfair Display',Georgia,serif;line-height:1.1;font-weight:400;margin:0 0 .6rem;color:var(--hoh-ink);text-transform:none}
+.hoh-craft-page h1{font-size:clamp(3rem,7vw,6.3rem);letter-spacing:-.04em}
+.hoh-craft-page h2{font-size:clamp(2.1rem,4vw,3.5rem);letter-spacing:-.025em}
+.hoh-craft-page h3{font-size:1.55rem}
+.hoh-label{font-size:.74rem;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--hoh-green);margin-bottom:.45rem}
+.hoh-chapter{padding:1.6rem 1.4rem 2.6rem}
+.hoh-first{padding-top:1.6rem}
+.hoh-section{margin-top:2.5rem}
+.hoh-intro{margin-bottom:1.3rem}
+.hoh-hero{display:grid;grid-template-columns:1.16fr .84fr;gap:.55rem;margin-bottom:1.4rem}
+.hoh-hero img,.hoh-hero .hoh-image-placeholder{height:clamp(210px,40vw,510px);object-position:center}
+.hoh-hero figure:nth-child(2) img{object-position:center 27%}
+.hoh-btn{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:.6rem 1.05rem;background:var(--hoh-green);border:1px solid var(--hoh-green);color:#fff!important;text-decoration:none;font-weight:700;border-radius:1px}
+.hoh-btn-secondary{background:transparent;color:var(--hoh-green)!important}
+.hoh-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.hoh-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.hoh-shop .hoh-shophead{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.hoh-shop .hoh-photo{display:block}
+.hoh-shop .hoh-photo img{aspect-ratio:4/5;object-position:center 23%}
+.hoh-shop .hoh-name{display:block;margin:.65rem 0 .2rem;font-family:'Playfair Display',Georgia,serif;font-size:1.25rem;line-height:1.18;text-decoration:none;color:var(--hoh-ink)}
+.hoh-shop .hoh-more{font-size:.8rem;font-weight:700}
+.hoh-shop>p{font-size:.9rem}
+.hoh-product p{font-size:.9rem}
+.hoh-story{border-bottom:1px solid var(--hoh-line);min-width:0}
+.hoh-story img,.hoh-story .hoh-image-placeholder{aspect-ratio:5/4;width:100%}
+.hoh-story h3{margin:.65rem 0 .45rem}
+.hoh-story p{font-size:.95rem}
+.hoh-values .hoh-principles article{padding:1rem 0;border-top:1px solid var(--hoh-line)}
+.hoh-values .hoh-principles strong{display:block;color:var(--hoh-green);margin-bottom:.25rem}
+.hoh-styling img,.hoh-styling .hoh-image-placeholder{aspect-ratio:1.95}
+.hoh-fit img,.hoh-fit .hoh-image-placeholder{aspect-ratio:1.4;object-position:center 35%}
+.hoh-choice{border:1px solid var(--hoh-line);padding:.9rem .75rem;color:var(--hoh-ink)!important;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-size:1.23rem;display:block}
+.hoh-choice small{display:block;font:.76rem/1.3 Inter,Arial,sans-serif;color:var(--hoh-green);margin-top:.28rem}
+.hoh-pad{margin-top:1rem}
+.hoh-helpbox{background:var(--hoh-cream);padding:1.25rem}
+.hoh-contact article{padding:1rem;background:var(--hoh-paper);min-width:0}
+.hoh-contact h3{font-size:1.35rem}
+.hoh-contact .hoh-btn{margin-top:.3rem}
+.hoh-wa-icon{width:34px;height:34px;margin-bottom:.5rem}
+.hoh-wa-icon svg{width:100%;height:100%;fill:none;stroke:var(--hoh-green);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hoh-warn{padding:.8rem 1rem;border:1px dashed #c0392b;color:#c0392b!important}
+.hoh-fine{font-size:.78rem;margin-top:1rem!important}
+.hoh-finish{text-align:center;background:var(--hoh-warm);padding:1.6rem 1rem}
+.hoh-finish h2{font-size:clamp(2rem,4vw,3rem)}
+.hoh-image-placeholder{display:flex;align-items:center;justify-content:center;padding:1rem;background:var(--hoh-cream);color:var(--hoh-muted);font-size:.85rem;text-align:center;min-height:120px}
+.hoh-empty-product .hoh-image-placeholder{aspect-ratio:4/5}
+.hoh-rule{border-top:1px solid var(--hoh-line);padding-top:1.5rem}
+@media(max-width:620px){
+  .hoh-chapter{padding:1.35rem 1.05rem 2.15rem}
+  .hoh-first{padding-top:1.15rem}
+  .hoh-grid3{gap:.54rem}
+  .hoh-shop .hoh-name{font-size:1.05rem}
+  .hoh-shop>p,.hoh-shop .hoh-more,.hoh-product p{font-size:.78rem}
+  .hoh-story h3{font-size:1.12rem}
+  .hoh-story p{font-size:.81rem}
+  .hoh-styling img,.hoh-styling .hoh-image-placeholder{aspect-ratio:1.55}
+  .hoh-fit img,.hoh-fit .hoh-image-placeholder{aspect-ratio:1.02}
+  .hoh-choice{font-size:1.05rem;padding:.65rem .35rem}
+  .hoh-choice small{font-size:.65rem}
+  .hoh-contact{grid-template-columns:1fr}
+  .hoh-shop .hoh-shophead{display:block}
+  .hoh-hero{gap:.36rem}
+}
+@media(max-width:420px){
+  .hoh-chapter{padding-left:16px;padding-right:16px}
+  .hoh-grid3{gap:8px}
+}
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "Our Craft — new layout",
-  "tag": "section",
-  "class": "section-our-craft-v2",
+  "name": "Our Craft Full Page",
   "settings": [
-    {"type":"header","content":"Hero"},
-    {"type":"image_picker","id":"hero_image","label":"Approved hero image / reel frame"},
-    {"type":"text","id":"hero_eyebrow","label":"Eyebrow","default":"A look inside the workshop"},
-    {"type":"text","id":"hero_heading","label":"Heading","default":"Our Craft"},
-    {"type":"textarea","id":"hero_text","label":"Text","default":"From the fabric we choose to the last stitch, small details make a piece feel like yours. Take a closer look, then find something you’ll want to wear."},
-    {"type":"text","id":"hero_button","label":"Button label","default":"Shop the pieces"},
-    {"type":"text","id":"hero_note","label":"Small note","default":"Haus of Handmade"},
-    {"type":"header","content":"Featured products"},
-    {"type":"text","id":"products_eyebrow","label":"Eyebrow","default":"The edit"},
-    {"type":"text","id":"products_heading","label":"Heading","default":"Start with these pieces"},
-    {"type":"textarea","id":"products_intro","label":"Intro","default":"A few ways to wear Haus of Handmade, from everyday shirts to a statement top."},
-    {"type":"product","id":"product_1","label":"Featured product 1 — pin hero garment first"},
-    {"type":"product","id":"product_2","label":"Featured product 2"},
-    {"type":"product","id":"product_3","label":"Featured product 3"},
-    {"type":"text","id":"product_fallback_label","label":"Product detail fallback","default":"Discover the piece"},
-    {"type":"url","id":"best_sellers_url","label":"Best Sellers collection URL"},
-    {"type":"text","id":"best_sellers_label","label":"Best Sellers link label","default":"Browse Best Sellers"},
-    {"type":"header","content":"Craft details"},
-    {"type":"text","id":"details_eyebrow","label":"Eyebrow","default":"Look closer"},
-    {"type":"text","id":"details_heading","label":"Heading","default":"The work behind the detail"},
-    {"type":"textarea","id":"details_intro","label":"Intro","default":"The finish is part of the design. Look closely at the embroidery, the fabric and the places where the pieces come together."},
-    {"type":"header","content":"Our values"},
-    {"type":"text","id":"values_eyebrow","label":"Eyebrow","default":"Why we make it this way"},
-    {"type":"text","id":"values_heading","label":"Heading","default":"Made with care, worn your way"},
-    {"type":"header","content":"Styling"},
-    {"type":"text","id":"styling_eyebrow","label":"Eyebrow","default":"Ways to wear it"},
-    {"type":"text","id":"styling_heading","label":"Heading","default":"One piece, three plans"},
-    {"type":"textarea","id":"styling_intro","label":"Intro","default":"The right piece can work across your day. Here are three ways to make it your own."},
-    {"type":"header","content":"Fit & sizing"},
-    {"type":"text","id":"fit_eyebrow","label":"Eyebrow","default":"Fit & sizing"},
-    {"type":"text","id":"fit_heading","label":"Heading","default":"See how it sits and moves"},
-    {"type":"textarea","id":"fit_intro","label":"Intro","default":"Use these fit views to look at length, fall and silhouette. For measurements, use the size guide on the piece you’re shopping."},
-    {"type":"url","id":"fit_link","label":"Optional size guide link"},
-    {"type":"text","id":"fit_link_label","label":"Size guide link label","default":"View size guide"},
-    {"type":"header","content":"Talk to us"},
-    {"type":"text","id":"help_eyebrow","label":"Eyebrow","default":"Talk to us"},
-    {"type":"text","id":"help_heading","label":"Heading","default":"Need a hand choosing?"},
-    {"type":"textarea","id":"help_text","label":"Intro","default":"Ask about sizing, fabric or a change you’d like to make. The team can tell you what’s possible for that piece before you order."},
-    {"type":"text","id":"whatsapp_number","label":"WhatsApp number","default":"918800103552","info":"Include country code, digits only."},
-    {"type":"text","id":"help_one_title","label":"First card title","default":"Ask about size or fabric"},
-    {"type":"textarea","id":"help_one_text","label":"First card text","default":"Send the product name and what you’d like to know."},
-    {"type":"text","id":"help_one_button","label":"First button label","default":"Ask on WhatsApp"},
-    {"type":"textarea","id":"help_one_message","label":"First WhatsApp message","default":"Hi! I have an enquiry about Haus of Handmade."},
-    {"type":"text","id":"help_two_title","label":"Second card title","default":"Ask about a change"},
-    {"type":"textarea","id":"help_two_text","label":"Second card text","default":"Tell us the piece and the adjustment you have in mind."},
-    {"type":"text","id":"help_two_button","label":"Second button label","default":"Ask about customising"},
-    {"type":"textarea","id":"help_two_message","label":"Second WhatsApp message","default":"Hi! I’d like to customise a piece from Haus of Handmade."},
-    {"type":"header","content":"Collections & closing"},
-    {"type":"text","id":"collections_eyebrow","label":"Eyebrow","default":"Keep exploring"},
-    {"type":"text","id":"collections_heading","label":"Heading","default":"Shop by collection"},
-    {"type":"textarea","id":"collections_intro","label":"Intro","default":"Go straight to the kind of piece you’re looking for."},
-    {"type":"text","id":"finish_heading","label":"Closing heading","default":"Find your next piece"},
-    {"type":"text","id":"finish_button","label":"Closing button label","default":"Browse Best Sellers"}
+    {
+      "type": "header",
+      "content": "Opening images"
+    },
+    {
+      "type": "image_picker",
+      "id": "opening_image_one",
+      "label": "Left image — workshop"
+    },
+    {
+      "type": "text",
+      "id": "opening_alt_one",
+      "label": "Left image alt text",
+      "default": "Hand-finishing a garment in the workshop"
+    },
+    {
+      "type": "text",
+      "id": "opening_caption_one",
+      "label": "Left image caption",
+      "default": "A look inside the workshop"
+    },
+    {
+      "type": "image_picker",
+      "id": "opening_image_two",
+      "label": "Right image — featured look"
+    },
+    {
+      "type": "text",
+      "id": "opening_alt_two",
+      "label": "Right image alt text",
+      "default": "Model wearing a featured Haus of Handmade look"
+    },
+    {
+      "type": "text",
+      "id": "opening_caption_two",
+      "label": "Right image caption",
+      "default": "Featured look · sample"
+    },
+    {
+      "type": "header",
+      "content": "Opening copy"
+    },
+    {
+      "type": "text",
+      "id": "opening_label",
+      "label": "Eyebrow",
+      "default": "Our Craft"
+    },
+    {
+      "type": "text",
+      "id": "opening_heading",
+      "label": "Heading",
+      "default": "See how it’s made."
+    },
+    {
+      "type": "textarea",
+      "id": "opening_intro",
+      "label": "Intro",
+      "default": "From the fabric we choose to the last stitch, small details make a piece feel like yours. Take a closer look, then find something you’ll want to wear."
+    },
+    {
+      "type": "text",
+      "id": "opening_button",
+      "label": "Button label",
+      "default": "Shop the pieces"
+    },
+    {
+      "type": "header",
+      "content": "Featured products"
+    },
+    {
+      "type": "text",
+      "id": "shop_label",
+      "label": "Eyebrow",
+      "default": "The edit"
+    },
+    {
+      "type": "text",
+      "id": "shop_heading",
+      "label": "Heading",
+      "default": "Start with these pieces"
+    },
+    {
+      "type": "textarea",
+      "id": "shop_intro",
+      "label": "Intro",
+      "default": "A few ways to wear Haus of Handmade, from everyday shirts to a statement top."
+    },
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "Featured product 1"
+    },
+    {
+      "type": "product",
+      "id": "product_2",
+      "label": "Featured product 2"
+    },
+    {
+      "type": "product",
+      "id": "product_3",
+      "label": "Featured product 3"
+    },
+    {
+      "type": "text",
+      "id": "product_detail_1",
+      "label": "Product 1 descriptor",
+      "default": "Cotton poplin"
+    },
+    {
+      "type": "text",
+      "id": "product_detail_2",
+      "label": "Product 2 descriptor",
+      "default": "Embroidered detail"
+    },
+    {
+      "type": "text",
+      "id": "product_detail_3",
+      "label": "Product 3 descriptor",
+      "default": "Black silhouette"
+    },
+    {
+      "type": "text",
+      "id": "product_link_label",
+      "label": "Product link label",
+      "default": "View piece"
+    },
+    {
+      "type": "url",
+      "id": "best_sellers_url",
+      "label": "Best Sellers collection URL"
+    },
+    {
+      "type": "text",
+      "id": "best_sellers_label",
+      "label": "Best Sellers button label",
+      "default": "Browse Best Sellers"
+    },
+    {
+      "type": "header",
+      "content": "Craft details"
+    },
+    {
+      "type": "text",
+      "id": "details_label",
+      "label": "Eyebrow",
+      "default": "Look closer"
+    },
+    {
+      "type": "text",
+      "id": "details_heading",
+      "label": "Heading",
+      "default": "The work behind the detail"
+    },
+    {
+      "type": "textarea",
+      "id": "details_intro",
+      "label": "Intro",
+      "default": "The finish is part of the design. Look closely at the embroidery, the fabric and the places where the pieces come together."
+    },
+    {
+      "type": "header",
+      "content": "Brand principles"
+    },
+    {
+      "type": "text",
+      "id": "values_label",
+      "label": "Eyebrow",
+      "default": "Why we make it this way"
+    },
+    {
+      "type": "text",
+      "id": "values_heading",
+      "label": "Heading",
+      "default": "Made with care, worn your way"
+    },
+    {
+      "type": "header",
+      "content": "Styling gallery"
+    },
+    {
+      "type": "text",
+      "id": "styling_label",
+      "label": "Eyebrow",
+      "default": "Ways to wear it"
+    },
+    {
+      "type": "text",
+      "id": "styling_heading",
+      "label": "Heading",
+      "default": "One piece, three plans"
+    },
+    {
+      "type": "textarea",
+      "id": "styling_intro",
+      "label": "Intro",
+      "default": "The right piece can work across your day. Here are three ways to make it your own."
+    },
+    {
+      "type": "header",
+      "content": "Fit gallery"
+    },
+    {
+      "type": "text",
+      "id": "fit_label",
+      "label": "Eyebrow",
+      "default": "Fit & sizing"
+    },
+    {
+      "type": "text",
+      "id": "fit_heading",
+      "label": "Heading",
+      "default": "See how it sits and moves"
+    },
+    {
+      "type": "textarea",
+      "id": "fit_intro",
+      "label": "Intro",
+      "default": "Use these fit views to look at length, fall and silhouette. For measurements, use the size guide on the piece you’re shopping."
+    },
+    {
+      "type": "text",
+      "id": "fit_button",
+      "label": "Fit button label",
+      "default": "Ask us about fit"
+    },
+    {
+      "type": "header",
+      "content": "WhatsApp contact"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "WhatsApp number",
+      "info": "Include country code, e.g. 918800103552. Spaces, +, dashes and brackets are removed."
+    },
+    {
+      "type": "checkbox",
+      "id": "include_page_link",
+      "label": "Append current page URL to WhatsApp message",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "default_message",
+      "label": "Default WhatsApp message",
+      "default": "Hi! I'd like to know more about customising a piece."
+    },
+    {
+      "type": "text",
+      "id": "default_button_label",
+      "label": "Default button label",
+      "default": "Chat on WhatsApp"
+    },
+    {
+      "type": "text",
+      "id": "help_label",
+      "label": "Eyebrow",
+      "default": "Talk to us"
+    },
+    {
+      "type": "text",
+      "id": "help_heading",
+      "label": "Heading",
+      "default": "Need a hand choosing?"
+    },
+    {
+      "type": "textarea",
+      "id": "help_intro",
+      "label": "Intro",
+      "default": "Ask about sizing, fabric or a change you’d like to make. The team can tell you what’s possible for that piece before you order."
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_note",
+      "label": "Small note (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Collections and closing CTA"
+    },
+    {
+      "type": "text",
+      "id": "collections_label",
+      "label": "Eyebrow",
+      "default": "Keep exploring"
+    },
+    {
+      "type": "text",
+      "id": "collections_heading",
+      "label": "Heading",
+      "default": "Shop by collection"
+    },
+    {
+      "type": "textarea",
+      "id": "collections_intro",
+      "label": "Intro",
+      "default": "Go straight to the kind of piece you’re looking for."
+    },
+    {
+      "type": "text",
+      "id": "finish_heading",
+      "label": "Closing heading",
+      "default": "Find your next piece"
+    },
+    {
+      "type": "text",
+      "id": "finish_button",
+      "label": "Closing button label",
+      "default": "Browse Best Sellers"
+    },
+    {
+      "type": "header",
+      "content": "Page colours and width"
+    },
+    {
+      "type": "range",
+      "id": "page_width",
+      "label": "Content max width",
+      "min": 900,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1120
+    },
+    {
+      "type": "color",
+      "id": "paper_color",
+      "label": "Page background",
+      "default": "#fffdf8"
+    },
+    {
+      "type": "color",
+      "id": "ink_color",
+      "label": "Main text",
+      "default": "#202821"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Secondary text",
+      "default": "#485349"
+    },
+    {
+      "type": "color",
+      "id": "green_color",
+      "label": "Accent green",
+      "default": "#28473a"
+    },
+    {
+      "type": "color",
+      "id": "cream_color",
+      "label": "Cream panels",
+      "default": "#e9efe6"
+    },
+    {
+      "type": "color",
+      "id": "line_color",
+      "label": "Divider lines",
+      "default": "#d8ddd2"
+    },
+    {
+      "type": "color",
+      "id": "warm_color",
+      "label": "Closing CTA background",
+      "default": "#f3e9df"
+    }
   ],
   "blocks": [
-    {"type":"detail","name":"Craft detail","limit":3,"settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"title","label":"Title","default":"Embroidery by hand"},{"type":"textarea","id":"text","label":"Text","default":"Stitchwork adds texture and gives the design its character."}]},
-    {"type":"value","name":"Craft value","limit":3,"settings":[{"type":"text","id":"title","label":"Title","default":"Made in small batches"},{"type":"textarea","id":"text","label":"Text","default":"We make fewer pieces of each style so there’s time to pay attention to the details."}]},
-    {"type":"style","name":"Styling card","limit":3,"settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"label","label":"Time of day","default":"Morning"},{"type":"text","id":"title","label":"Title","default":"An easy start"},{"type":"textarea","id":"text","label":"Description","default":"Flats and a tote for an easy start."}]},
-    {"type":"fit","name":"Fit image","limit":3,"settings":[{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"label","label":"Caption","default":"Fuller fit view"}]},
-    {"type":"collection_link","name":"Collection link","limit":3,"settings":[{"type":"text","id":"title","label":"Title","default":"Tops & Shirts"},{"type":"text","id":"subtitle","label":"Subtitle","default":"Explore tops and shirts"},{"type":"url","id":"url","label":"Collection URL"}]}
+    {
+      "type": "detail",
+      "name": "Craft detail card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Image alt text"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Embroidery by hand"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Stitchwork adds texture and gives the design its character."
+        }
+      ]
+    },
+    {
+      "type": "principle",
+      "name": "Brand principle",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Made in small batches"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "We make fewer pieces of each style so there’s time to pay attention to the details."
+        }
+      ]
+    },
+    {
+      "type": "styling",
+      "name": "Styling image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Image alt text"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Time of day",
+          "default": "Morning"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Styling suggestion",
+          "default": "Flats and a tote for an easy start."
+        }
+      ]
+    },
+    {
+      "type": "fit",
+      "name": "Fit image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Image alt text"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Caption",
+          "default": "Fuller fit view"
+        }
+      ]
+    },
+    {
+      "type": "whatsapp_option",
+      "name": "WhatsApp enquiry card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "chat",
+          "options": [
+            {
+              "value": "needle",
+              "label": "Needle"
+            },
+            {
+              "value": "chat",
+              "label": "Chat"
+            },
+            {
+              "value": "ruler",
+              "label": "Ruler"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card title",
+          "default": "Ask about size or fabric"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Card description",
+          "default": "Send the product name and what you’d like to know."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Ask on WhatsApp"
+        },
+        {
+          "type": "textarea",
+          "id": "message",
+          "label": "Pre-filled WhatsApp message",
+          "default": "Hi! I have an enquiry about Haus of Handmade."
+        }
+      ]
+    },
+    {
+      "type": "collection_link",
+      "name": "Collection link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Tops & Shirts"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Small text",
+          "default": "Explore tops and shirts"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Collection URL"
+        }
+      ]
+    }
   ],
-  "presets":[
-    {"name":"Our Craft — new layout","blocks":[
-      {"type":"detail","settings":{"title":"Embroidery by hand","text":"Stitchwork adds texture and gives the design its character."}},
-      {"type":"detail","settings":{"title":"Fabric and texture","text":"We choose the fabric for how it feels and how it falls."}},
-      {"type":"detail","settings":{"title":"Finishing touches","text":"Seams, hems and fastenings get the same attention as the details you see first."}},
-      {"type":"value","settings":{"title":"Made in small batches","text":"We make fewer pieces of each style so there’s time to pay attention to the details."}},
-      {"type":"value","settings":{"title":"Comfort starts with the fabric","text":"We consider feel, weight and movement when choosing fabric for a style."}},
-      {"type":"value","settings":{"title":"Fit is personal","text":"Need a different length, sleeve or neckline? Ask us what can be adjusted on the piece you’re considering."}},
-      {"type":"style","settings":{"label":"Morning","title":"An easy start","text":"Flats and a tote for an easy start."}},
-      {"type":"style","settings":{"label":"Midday","title":"Light layers","text":"Keep the layers light and simple."}},
-      {"type":"style","settings":{"label":"Evening","title":"A finishing touch","text":"Add a statement accessory."}},
-      {"type":"fit","settings":{"label":"Fuller fit view"}},
-      {"type":"fit","settings":{"label":"Mid-size fit view"}},
-      {"type":"fit","settings":{"label":"Slim fit view"}},
-      {"type":"collection_link","settings":{"title":"Tops & Shirts","subtitle":"Explore tops and shirts"}},
-      {"type":"collection_link","settings":{"title":"Co-ords","subtitle":"Explore matching sets"}},
-      {"type":"collection_link","settings":{"title":"Monochrome","subtitle":"Explore the colour edit"}}
-    ]}
+  "presets": [
+    {
+      "name": "Our Craft Full Page",
+      "blocks": [
+        {
+          "type": "detail"
+        },
+        {
+          "type": "detail"
+        },
+        {
+          "type": "detail"
+        },
+        {
+          "type": "principle"
+        },
+        {
+          "type": "principle"
+        },
+        {
+          "type": "principle"
+        },
+        {
+          "type": "styling"
+        },
+        {
+          "type": "styling"
+        },
+        {
+          "type": "styling"
+        },
+        {
+          "type": "fit"
+        },
+        {
+          "type": "fit"
+        },
+        {
+          "type": "fit"
+        },
+        {
+          "type": "whatsapp_option",
+          "settings": {
+            "icon": "chat",
+            "title": "Ask about size or fabric",
+            "text": "Send the product name and what you’d like to know.",
+            "button_label": "Ask on WhatsApp",
+            "message": "Hi! I have an enquiry about Haus of Handmade."
+          }
+        },
+        {
+          "type": "whatsapp_option",
+          "settings": {
+            "icon": "needle",
+            "title": "Ask about a change",
+            "text": "Tell us the piece and the adjustment you have in mind.",
+            "button_label": "Ask about customising",
+            "message": "Hi! I'd like to customise a piece from Haus of Handmade."
+          }
+        },
+        {
+          "type": "collection_link",
+          "settings": {
+            "title": "Tops & Shirts",
+            "subtitle": "Explore tops and shirts"
+          }
+        },
+        {
+          "type": "collection_link",
+          "settings": {
+            "title": "Co-ords",
+            "subtitle": "Explore matching sets"
+          }
+        },
+        {
+          "type": "collection_link",
+          "settings": {
+            "title": "Monochrome",
+            "subtitle": "Explore the colour edit"
+          }
+        }
+      ]
+    }
   ]
 }
 {% endschema %}
