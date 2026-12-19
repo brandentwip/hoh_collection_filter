@@ -123,14 +123,30 @@
         <div class="hoh-label">{{ section.settings.values_label | escape }}</div>
         <h2 id="hoh-values-title-{{ section.id }}">{{ section.settings.values_heading | escape }}</h2>
         <div class="hoh-principles">
+          {% assign principle_count = 0 %}
           {% for block in section.blocks %}
             {% if block.type == 'principle' %}
+              {% assign principle_count = principle_count | plus: 1 %}
               <article {{ block.shopify_attributes }}>
                 <strong>{{ block.settings.title | escape }}</strong>
                 <p>{{ block.settings.text | escape }}</p>
               </article>
             {% endif %}
           {% endfor %}
+          {% if principle_count == 0 %}
+            <article>
+              <strong>Made in small batches</strong>
+              <p>We make fewer pieces of each style so there’s time to pay attention to the details.</p>
+            </article>
+            <article>
+              <strong>Comfort starts with the fabric</strong>
+              <p>We consider feel, weight and movement when choosing fabric for a style.</p>
+            </article>
+            <article>
+              <strong>Fit is personal</strong>
+              <p>Need a different length, sleeve or neckline? Ask us what can be adjusted on the piece you’re considering.</p>
+            </article>
+          {% endif %}
         </div>
       </section>
     </div>
@@ -270,7 +286,7 @@
 .hoh-craft-page h2{font-size:clamp(2.1rem,4vw,3.5rem);letter-spacing:-.025em}
 .hoh-craft-page h3{font-size:1.55rem}
 .hoh-label{font-size:.74rem;font-weight:700;letter-spacing:.10em;text-transform:uppercase;color:var(--hoh-green);margin-bottom:.45rem}
-.hoh-chapter{padding:1.6rem 1.4rem 2.6rem}
+.hoh-chapter{padding:1.6rem 1.4rem 1.5rem}
 .hoh-first{padding-top:1.6rem}
 .hoh-section{margin-top:2.5rem}
 .hoh-intro{margin-bottom:1.3rem}
@@ -319,7 +335,7 @@
 .hoh-empty-product .hoh-image-placeholder{aspect-ratio:4/5}
 .hoh-rule{border-top:1px solid var(--hoh-line);padding-top:2.1rem;margin-top:2.8rem}
 @media(max-width:620px){
-  .hoh-chapter{padding:1.35rem 1.05rem 2.15rem}
+  .hoh-chapter{padding:1.35rem 1.05rem 1.2rem}
   .hoh-first{padding-top:1.15rem}
   .hoh-grid3{gap:.54rem}
   .hoh-shop .hoh-name{font-size:1.05rem}
