@@ -182,6 +182,7 @@
         "collections_intro": "Go straight to the kind of piece you’re looking for.",
         "finish_heading": "Find your next piece",
         "finish_button": "Browse Best Sellers",
+        "finish_button_url": "shopify://collections/best-sellers",
         "collection_1": "tops",
         "collection_title_1": "Tops & Shirts",
         "collection_subtitle_1": "Explore tops and shirts",
