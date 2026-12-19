@@ -61,183 +61,62 @@
     "craft2_Acy6EK": {
       "type": "craft2",
       "blocks": {
-        "ethos_QxPzK6": {
-          "type": "ethos",
-          "settings": {
-            "icon": "rings",
-            "title": "Made in small batches",
-            "text": "We don't make hundreds of the same piece. Each style is made in limited numbers, giving us more time to focus on the little things and make every piece with care."
-          }
-        },
-        "ethos_XTDGtw": {
-          "type": "ethos",
-          "settings": {
-            "icon": "cross",
-            "title": "Made to fit you",
-            "text": "Whether it's the length, sleeves, neckline or fit, we can make small changes to suit you. After all, clothes should fit you, not the other way around."
-          }
-        },
-        "ethos_kzgR3w": {
-          "type": "ethos",
-          "settings": {
-            "icon": "leaf",
-            "title": "Fabrics you'll love wearing",
-            "text": "We choose fabrics that feel soft, light and comfortable against the skin. The kind you can wear all day and feel good in, even on warmer days."
-          }
-        },
-        "ethos_7AKcGh": {
-          "type": "ethos",
-          "settings": {
-            "icon": "star",
-            "title": "It's all in the details",
-            "text": "From the way a hem is finished to the buttons we choose, we pay attention to the little things. They may seem small, but they make all the difference."
-          }
-        },
         "detail_DYhf34": {
           "type": "detail",
           "settings": {
-            "illustration": "hem",
             "image": "shopify://shop_images/8_bcc8c7ce-76c0-4789-9efb-6f86e8e6ff82.png",
-            "caption": "Hand embroidery",
-            "subcaption": "Intricate work, done by hand"
+            "alt": "",
+            "title": "Embroidery by hand",
+            "text": "Stitchwork adds texture and gives the design its character."
           }
         },
         "detail_hc7zty": {
           "type": "detail",
           "settings": {
-            "illustration": "weave",
             "image": "shopify://shop_images/55.png",
-            "caption": "Fabric detailing",
-            "subcaption": "Thoughtful textures and layers"
+            "alt": "",
+            "title": "Embroidery by hand",
+            "text": "Stitchwork adds texture and gives the design its character."
           }
         },
         "detail_rBKpeK": {
           "type": "detail",
           "settings": {
-            "illustration": "button",
             "image": "shopify://shop_images/66.png",
-            "caption": "Hand-finished construction",
-            "subcaption": "Every seam and edge, carefully finished"
-          }
-        },
-        "benefit_Vp8tRa": {
-          "type": "benefit",
-          "settings": {
-            "title": "A fit that feels right",
-            "text": "Your measurements and preferences are taken into account, so the final piece feels like it was made for you."
-          }
-        },
-        "benefit_NAVDUC": {
-          "type": "benefit",
-          "settings": {
-            "title": "Comfort you can count on",
-            "text": "Easy, breathable fabrics that feel good on the skin and are comfortable enough to wear all day."
-          }
-        },
-        "benefit_MkxWXA": {
-          "type": "benefit",
-          "settings": {
-            "title": "Made to be worn again and again",
-            "text": "Thoughtful construction and careful finishing help your clothes hold up, wear after wear."
-          }
-        },
-        "benefit_TgT6MT": {
-          "type": "benefit",
-          "settings": {
-            "title": "Stand out with our limited batches",
-            "text": "With limited pieces and the option to make changes, your outfit feels less like something picked off a rack."
-          }
-        },
-        "benefit_MrPQNe": {
-          "type": "benefit",
-          "settings": {
-            "title": "A more personal experience",
-            "text": "You can speak directly with the people making your clothes, share what you have in mind and be part of the process."
-          }
-        },
-        "hour_7dnTr6": {
-          "type": "hour",
-          "settings": {
-            "time": "morning",
-            "image": "shopify://shop_images/Woman_working_on_office_laptop_4413dba3_2K.jpg",
-            "image_mobile": "shopify://shop_images/Need_in_new_size_5ace5100_2K.jpg",
-            "label": "Morning",
-            "title": "",
-            "wear": "morning coffee, running errands or heading to work.",
-            "style": "comfortable flats and an everyday tote."
-          }
-        },
-        "hour_xVxVX6": {
-          "type": "hour",
-          "settings": {
-            "time": "midday",
-            "image": "shopify://shop_images/SAME_IMAGE_EXACT_d824d795_2K.jpg",
-            "image_mobile": "shopify://shop_images/Generate_exact_replica_image_9e486251_2K.jpg",
-            "label": "Midday",
-            "title": "",
-            "wear": "lunch plans, a day at work or a little running around.",
-            "style": "rolled-up sleeves, a simple belt and your favourite sunglasses."
-          }
-        },
-        "hour_4X8Lcd": {
-          "type": "hour",
-          "settings": {
-            "time": "evening",
-            "image": "shopify://shop_images/EXACT_SAME_IMAGE_NO_CHANGES_710d5e1c_2K.jpg",
-            "image_mobile": "shopify://shop_images/Woman_dining_at_restaurant_fb9f96dc_2K.jpg",
-            "label": "Evening",
-            "title": "",
-            "wear": "dinner with family, get-togethers or an evening out.",
-            "style": "statement earrings and comfortable heels."
+            "alt": "",
+            "title": "Embroidery by hand",
+            "text": "Stitchwork adds texture and gives the design its character."
           }
         },
         "fit_B4KzdQ": {
           "type": "fit",
           "settings": {
-            "size": "plus",
             "image": "shopify://shop_images/SAME_IMAGE_NEEDED_6fa72750_2K.jpg",
-            "image_mobile": "shopify://shop_images/Woman_wearing_outfit_in_studio_a56e8f76_2K.jpg",
-            "label": "Plus-size",
-            "text": "See how the garment fits and moves on a fuller frame, without compromising on comfort."
+            "alt": "",
+            "title": "Fuller fit view"
           }
         },
         "fit_QYzJUM": {
           "type": "fit",
           "settings": {
-            "size": "mid",
             "image": "shopify://shop_images/SAME_IMAGE_NEEDED_bfc0cc58_2K.jpg",
-            "image_mobile": "shopify://shop_images/Screenshot_2026-11-02_at_3.44.39_PM.png_fead78ff_2K.jpg",
-            "label": "Mid-size",
-            "text": "See how the same garment looks on a mid-size frame, with its natural shape and drape."
+            "alt": "",
+            "title": "Fuller fit view"
           }
         },
         "fit_tqPhR8": {
           "type": "fit",
           "settings": {
-            "size": "slim",
             "image": "shopify://shop_images/HausofHandmade-00979_1.jpg",
-            "image_mobile": "shopify://shop_images/HausofHandmade-00979_1_023eddad-ca94-4be7-927c-9e1249888152.jpg",
-            "label": "Slim",
-            "text": "See how the garment falls and sits on a leaner frame."
+            "alt": "",
+            "title": "Fuller fit view"
           }
         }
       },
       "block_order": [
-        "ethos_QxPzK6",
-        "ethos_XTDGtw",
-        "ethos_kzgR3w",
-        "ethos_7AKcGh",
         "detail_DYhf34",
         "detail_hc7zty",
         "detail_rBKpeK",
-        "benefit_Vp8tRa",
-        "benefit_NAVDUC",
-        "benefit_MkxWXA",
-        "benefit_TgT6MT",
-        "benefit_MrPQNe",
-        "hour_7dnTr6",
-        "hour_xVxVX6",
-        "hour_4X8Lcd",
         "fit_B4KzdQ",
         "fit_QYzJUM",
         "fit_tqPhR8"
@@ -247,32 +126,61 @@
       ],
       "name": "ourcrafttest",
       "settings": {
-        "hero_video": "shopify://files/videos/HOH Web Banner_1f6c05a4-2452-41cb-9f51-2589cd8fdc67.mp4",
-        "hero_video_mobile": "shopify://files/videos/HOH Banner Mobile (1).mp4",
-        "hero_opacity": 100,
-        "hero_height": 90,
-        "hero_eyebrow": "",
-        "hero_heading": "",
-        "hero_sub": "",
-        "side_padding": 50,
-        "accent_grey": "#115b31",
-        "ethos_eyebrow": "Our Ethos",
-        "ethos_heading": "The thought behind",
-        "ethos_heading_em": "every piece",
-        "details_eyebrow": "Up Close",
-        "details_heading": "The",
-        "details_heading_em": "details you feel",
-        "why_eyebrow": "Why It Matters",
-        "why_heading": "What this means",
-        "why_heading_em": "for you",
-        "hours_eyebrow": "Versatility",
-        "hours_heading": "One piece,",
-        "hours_heading_em": "many ways",
-        "hours_sub": "From slow mornings to evening plans, see how one piece fits into different parts of your day.",
-        "fit_eyebrow": "Fit & Form",
+        "opening_image_one": "shopify://shop_images/01-an-example-of-hand-finishing-from-haus-of-handma.jpg",
+        "opening_alt_one": "Hand-finishing a garment in the workshop",
+        "opening_caption_one": "A look inside the workshop",
+        "opening_image_two": "shopify://shop_images/02-a-model-wearing-the-bow-cotton-shirt.jpg",
+        "opening_alt_two": "Model wearing a featured Haus of Handmade look",
+        "opening_caption_two": "Featured look · sample",
+        "opening_label": "Our Craft",
+        "opening_heading": "See how it’s made.",
+        "opening_intro": "From the fabric we choose to the last stitch, small details make a piece feel like yours. Take a closer look, then find something you’ll want to wear.",
+        "opening_button": "Shop the pieces",
+        "shop_label": "The edit",
+        "shop_heading": "Start with these pieces",
+        "shop_intro": "A few ways to wear Haus of Handmade, from everyday shirts to a statement top.",
+        "product_1": "bow-cotton-shirt",
+        "product_2": "red-jewel-shirt",
+        "product_3": "monochrome-top",
+        "product_detail_1": "Cotton poplin",
+        "product_detail_2": "Embroidered detail",
+        "product_detail_3": "Black silhouette",
+        "product_link_label": "View piece",
+        "best_sellers_url": "",
+        "best_sellers_label": "Browse Best Sellers",
+        "details_label": "Look closer",
+        "details_heading": "The work behind the detail",
+        "details_intro": "The finish is part of the design. Look closely at the embroidery, the fabric and the places where the pieces come together.",
+        "values_label": "Why we make it this way",
+        "values_heading": "Made with care, worn your way",
+        "styling_label": "Ways to wear it",
+        "styling_heading": "One piece, three plans",
+        "styling_intro": "The right piece can work across your day. Here are three ways to make it your own.",
+        "fit_label": "Fit & sizing",
         "fit_heading": "One piece,",
-        "fit_heading_em": "different bodies",
-        "fit_sub": "The same garment, worn by different women. See how the fit, fall and silhouette come together on different body shapes."
+        "fit_intro": "Use these fit views to look at length, fall and silhouette. For measurements, use the size guide on the piece you’re shopping.",
+        "fit_button": "Ask us about fit",
+        "whatsapp_number": "",
+        "include_page_link": true,
+        "default_message": "Hi! I'd like to know more about customising a piece.",
+        "default_button_label": "Chat on WhatsApp",
+        "help_label": "Talk to us",
+        "help_heading": "Need a hand choosing?",
+        "help_intro": "Ask about sizing, fabric or a change you’d like to make. The team can tell you what’s possible for that piece before you order.",
+        "whatsapp_note": "",
+        "collections_label": "Keep exploring",
+        "collections_heading": "Shop by collection",
+        "collections_intro": "Go straight to the kind of piece you’re looking for.",
+        "finish_heading": "Find your next piece",
+        "finish_button": "Browse Best Sellers",
+        "page_width": 1120,
+        "paper_color": "#fffdf8",
+        "ink_color": "#202821",
+        "muted_color": "#485349",
+        "green_color": "#28473a",
+        "cream_color": "#e9efe6",
+        "line_color": "#d8ddd2",
+        "warm_color": "#f3e9df"
       }
     },
     "wp_link_HHdexn": {
