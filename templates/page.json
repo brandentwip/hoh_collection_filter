@@ -226,6 +226,7 @@
         "fit_B7nzDq",
         "fit_J9zyfG"
       ],
+      "disabled": true,
       "name": "ourcrafttest",
       "settings": {
         "hero_opacity": 72,
@@ -234,7 +235,7 @@
         "hero_heading": "Four hours of someone's day,\nin every shirt.",
         "hero_sub": "Every piece we make carries the hands, the time, and the care of the craftswomen behind it.",
         "side_padding": 50,
-        "accent_grey": "#5C5C5C",
+        "accent_grey": "#5c5c5c",
         "ethos_eyebrow": "Our Ethos",
         "ethos_heading": "The thought behind",
         "ethos_heading_em": "every piece",
