@@ -158,8 +158,10 @@
         <h2 id="hoh-styling-title-{{ section.id }}">{{ section.settings.styling_heading | escape }}</h2>
         <p class="hoh-intro">{{ section.settings.styling_intro | escape }}</p>
         <div class="hoh-grid3 hoh-styling">
+          {% assign styling_count = 0 %}
           {% for block in section.blocks %}
             {% if block.type == 'styling' %}
+              {% assign styling_count = styling_count | plus: 1 %}
               <figure {{ block.shopify_attributes }}>
                 {% if block.settings.image != blank %}
                   {{ block.settings.image | image_url: width: 1000 | image_tag: widths: '400, 600, 800, 1000', sizes: '(min-width: 750px) 33vw, 100vw', loading: 'lazy', alt: block.settings.alt | default: block.settings.title }}
@@ -170,6 +172,24 @@
               </figure>
             {% endif %}
           {% endfor %}
+          {% if styling_count == 0 %}
+            {% for i in (1..3) %}
+              {% capture styling_image_key %}styling_image_{{ i }}{% endcapture %}
+              {% capture styling_title_key %}styling_title_{{ i }}{% endcapture %}
+              {% capture styling_text_key %}styling_text_{{ i }}{% endcapture %}
+              {% assign styling_image = section.settings[styling_image_key] %}
+              {% assign styling_title = section.settings[styling_title_key] %}
+              {% assign styling_text = section.settings[styling_text_key] %}
+              <figure>
+                {% if styling_image != blank %}
+                  {{ styling_image | image_url: width: 1000 | image_tag: widths: '400, 600, 800, 1000', sizes: '(min-width: 750px) 33vw, 100vw', loading: 'lazy', alt: styling_title }}
+                {% else %}
+                  <div class="hoh-image-placeholder">Upload {{ styling_title }} image</div>
+                {% endif %}
+                <figcaption><strong>{{ styling_title | escape }}</strong><br>{{ styling_text | escape }}</figcaption>
+              </figure>
+            {% endfor %}
+          {% endif %}
         </div>
       </section>
 
@@ -311,11 +331,12 @@
 .hoh-values .hoh-principles article{padding:1rem 0;border-top:1px solid var(--hoh-line)}
 .hoh-values .hoh-principles strong{display:block;color:var(--hoh-green);margin-bottom:.25rem;font:600 1rem/1.5 Inter,Arial,sans-serif}
 .hoh-values .hoh-principles p{font:400 1rem/1.52 Inter,Arial,sans-serif;margin:.25rem 0 0;color:var(--hoh-muted)}
-.hoh-styling{gap:1.35rem}
-.hoh-styling img,.hoh-styling .hoh-image-placeholder{aspect-ratio:1.95;width:100%;height:auto}
+.hoh-styling{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;align-items:start}
+.hoh-styling figure{min-width:0;width:100%}
+.hoh-styling img,.hoh-styling .hoh-image-placeholder{display:block;aspect-ratio:1.95;width:100%;height:auto;object-fit:cover;object-position:center}
 .hoh-craft-page section[aria-labelledby^="hoh-styling-title"] > h2{font-size:clamp(2.7rem,5.1vw,5.2rem);line-height:1.04;letter-spacing:-.035em;margin-bottom:.65rem}
 .hoh-craft-page section[aria-labelledby^="hoh-styling-title"] > .hoh-intro{font-size:clamp(1rem,1.35vw,1.35rem);line-height:1.45;margin-bottom:1.55rem}
-.hoh-styling figcaption{font-size:clamp(.95rem,1.15vw,1.2rem);line-height:1.45;padding-top:.65rem;color:var(--hoh-muted)}
+.hoh-styling figcaption{font-size:clamp(.95rem,1.15vw,1.2rem);line-height:1.45;padding-top:.55rem;color:var(--hoh-muted)}
 .hoh-styling figcaption strong{font-weight:500;color:var(--hoh-ink)}
 .hoh-fit img,.hoh-fit .hoh-image-placeholder{aspect-ratio:1.4;object-position:center 35%}
 .hoh-choice{border:1px solid var(--hoh-line);padding:.9rem .75rem;color:var(--hoh-ink)!important;text-decoration:none;font-family:'Playfair Display',Georgia,serif;font-size:1.23rem;display:block}
@@ -342,7 +363,7 @@
   .hoh-shop>p,.hoh-shop .hoh-more,.hoh-product p{font-size:.78rem}
   .hoh-story h3{font-size:1.12rem}
   .hoh-story p{font-size:.81rem}
-  .hoh-styling{gap:.54rem}
+  .hoh-styling{grid-template-columns:repeat(3,minmax(0,1fr));gap:.54rem}
   .hoh-craft-page section[aria-labelledby^="hoh-styling-title"] > h2{font-size:clamp(2rem,8vw,3rem)}
   .hoh-craft-page section[aria-labelledby^="hoh-styling-title"] > .hoh-intro{font-size:.9rem;margin-bottom:1rem}
   .hoh-styling img,.hoh-styling .hoh-image-placeholder{aspect-ratio:1.55}
@@ -357,6 +378,9 @@
 @media(max-width:420px){
   .hoh-chapter{padding-left:16px;padding-right:16px}
   .hoh-grid3{gap:8px}
+  .hoh-styling{grid-template-columns:1fr;gap:1rem}
+  .hoh-styling img,.hoh-styling .hoh-image-placeholder{aspect-ratio:1.95}
+  .hoh-styling figcaption{font-size:.9rem}
 }
 {% endstylesheet %}
 
@@ -364,6 +388,61 @@
 {
   "name": "Our Craft Full Page",
   "settings": [
+    {
+      "type": "header",
+      "content": "Ways to wear it — fallback cards"
+    },
+    {
+      "type": "image_picker",
+      "id": "styling_image_1",
+      "label": "Morning image"
+    },
+    {
+      "type": "text",
+      "id": "styling_title_1",
+      "label": "Morning title",
+      "default": "Morning"
+    },
+    {
+      "type": "text",
+      "id": "styling_text_1",
+      "label": "Morning caption",
+      "default": "Flats and a tote for an easy start."
+    },
+    {
+      "type": "image_picker",
+      "id": "styling_image_2",
+      "label": "Midday image"
+    },
+    {
+      "type": "text",
+      "id": "styling_title_2",
+      "label": "Midday title",
+      "default": "Midday"
+    },
+    {
+      "type": "text",
+      "id": "styling_text_2",
+      "label": "Midday caption",
+      "default": "Keep the layers light and simple."
+    },
+    {
+      "type": "image_picker",
+      "id": "styling_image_3",
+      "label": "Evening image"
+    },
+    {
+      "type": "text",
+      "id": "styling_title_3",
+      "label": "Evening title",
+      "default": "Evening"
+    },
+    {
+      "type": "text",
+      "id": "styling_text_3",
+      "label": "Evening caption",
+      "default": "Add a statement accessory."
+    },
     {
       "type": "header",
       "content": "Opening images"
