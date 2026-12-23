@@ -122,8 +122,8 @@
           "settings": {
             "menu": "header-menu-rwmp",
             "color_scheme": "scheme-39baa54a-f600-4c68-b03a-40993d3511af",
-            "type_font_primary_size": "1rem",
-            "menu_font_style": "regular",
+            "type_font_primary_size": "0.75rem",
+            "menu_font_style": "inverse",
             "type_font_primary_link": "accent",
             "type_case_primary_link": "uppercase",
             "navigation_bar": false,
