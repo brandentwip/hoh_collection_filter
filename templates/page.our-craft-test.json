@@ -88,6 +88,15 @@
             "text": "Stitchwork adds texture and gives the design its character."
           }
         },
+        "detail_cLe7PQ": {
+          "type": "detail",
+          "settings": {
+            "image": "shopify://shop_images/66.png",
+            "alt": "",
+            "title": "Embroidery by hand",
+            "text": "Stitchwork adds texture and gives the design its character."
+          }
+        },
         "fit_B4KzdQ": {
           "type": "fit",
           "settings": {
@@ -117,6 +126,7 @@
         "detail_DYhf34",
         "detail_hc7zty",
         "detail_rBKpeK",
+        "detail_cLe7PQ",
         "fit_B4KzdQ",
         "fit_QYzJUM",
         "fit_tqPhR8"
@@ -135,12 +145,6 @@
         "styling_image_3": "shopify://shop_images/EXACT_SAME_IMAGE_NO_CHANGES_710d5e1c_2K.jpg",
         "styling_title_3": "Evening",
         "styling_text_3": "Add a statement accessory.",
-        "opening_image_one": "shopify://shop_images/01-an-example-of-hand-finishing-from-haus-of-handma.jpg",
-        "opening_alt_one": "Hand-finishing a garment in the workshop",
-        "opening_caption_one": "A look inside the workshop",
-        "opening_image_two": "shopify://shop_images/02-a-model-wearing-the-bow-cotton-shirt.jpg",
-        "opening_alt_two": "Model wearing a featured Haus of Handmade look",
-        "opening_caption_two": "Featured look · sample",
         "opening_label": "Our Craft",
         "opening_heading": "See how it’s made.",
         "opening_intro": "From the fabric we choose to the last stitch, small details make a piece feel like yours. Take a closer look, then find something you’ll want to wear.",
@@ -151,9 +155,11 @@
         "product_1": "bow-cotton-shirt",
         "product_2": "red-jewel-shirt",
         "product_3": "monochrome-top",
+        "product_4": "allure-set",
         "product_detail_1": "Cotton poplin",
         "product_detail_2": "Embroidered detail",
         "product_detail_3": "Black silhouette",
+        "product_detail_4": "",
         "product_link_label": "View piece",
         "best_sellers_url": "",
         "best_sellers_label": "Browse Best Sellers",
@@ -171,11 +177,15 @@
         "fit_button": "Ask us about fit",
         "whatsapp_number": "918800103552",
         "include_page_link": true,
-        "default_message": "Hi! I'd like to know more about customising a piece.",
-        "default_button_label": "Chat on WhatsApp",
         "help_label": "Talk to us",
         "help_heading": "Need a hand choosing?",
         "help_intro": "Ask about sizing, fabric or a change you’d like to make. The team can tell you what’s possible for that piece before you order.",
+        "help_topic_title_1": "Ask about size or fabric",
+        "help_topic_text_1": "Send the product name and what you’d like to know.",
+        "help_topic_title_2": "",
+        "help_topic_text_2": "",
+        "help_button_label": "Ask on WhatsApp",
+        "help_message": "Hi! I’d like to ask about size, fabric or a change to a piece.",
         "whatsapp_note": "",
         "collections_label": "Keep exploring",
         "collections_heading": "Shop by collection",
@@ -192,6 +202,9 @@
         "collection_3": "monochrome",
         "collection_title_3": "Monochrome",
         "collection_subtitle_3": "Explore the colour edit",
+        "collection_4": "",
+        "collection_title_4": "Best Sellers",
+        "collection_subtitle_4": "Explore best sellers",
         "page_width": 1360,
         "paper_color": "#fffdf8",
         "ink_color": "#202821",
