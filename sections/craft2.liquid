@@ -10,7 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
 
 {%- assign wa_number = section.settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | strip -%}
-{%- assign wa_options = section.blocks | where: 'type', 'whatsapp_option' -%}
 
 <div class="hoh-craft-page" id="hoh-craft-{{ section.id }}" style="
   --hoh-paper: {{ section.settings.paper_color }};
@@ -23,27 +22,34 @@
   --hoh-page-width: {{ section.settings.page_width }}px;
 ">
   <main class="hoh-main">
-    <!-- Opening / two-image hero -->
+    <!-- Craft details, then opening copy -->
     <div class="hoh-chapter hoh-first">
-      <section aria-labelledby="hoh-title-{{ section.id }}">
-        <div class="hoh-hero">
-          <figure>
-            {% if section.settings.opening_image_one != blank %}
-              {{ section.settings.opening_image_one | image_url: width: 1800 | image_tag: widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 750px) 58vw, 50vw', loading: 'eager', fetchpriority: 'high', alt: section.settings.opening_alt_one }}
-            {% else %}
-              <div class="hoh-image-placeholder">Select the workshop image</div>
+      <section aria-labelledby="hoh-details-title-{{ section.id }}">
+        <div class="hoh-label">{{ section.settings.details_label | escape }}</div>
+        <h2 id="hoh-details-title-{{ section.id }}">{{ section.settings.details_heading | escape }}</h2>
+        <p class="hoh-intro">{{ section.settings.details_intro | escape }}</p>
+        <div class="hoh-grid4">
+          {% assign detail_index = 0 %}
+          {% for block in section.blocks %}
+            {% if block.type == 'detail' %}
+              {% assign detail_index = detail_index | plus: 1 %}
+              <article class="hoh-story" {{ block.shopify_attributes }}>
+                {% assign image_loading = 'lazy' %}
+                {% if detail_index <= 2 %}{% assign image_loading = 'eager' %}{% endif %}
+                {% if block.settings.image != blank %}
+                  {{ block.settings.image | image_url: width: 1000 | image_tag: widths: '400, 600, 800, 1000', sizes: '(min-width: 901px) 25vw, 50vw', loading: image_loading, alt: block.settings.alt | default: block.settings.title }}
+                {% else %}
+                  <div class="hoh-image-placeholder">Add craft detail image</div>
+                {% endif %}
+                <h3>{{ block.settings.title | escape }}</h3>
+                <p>{{ block.settings.text | escape }}</p>
+              </article>
             {% endif %}
-            <figcaption>{{ section.settings.opening_caption_one | escape }}</figcaption>
-          </figure>
-          <figure>
-            {% if section.settings.opening_image_two != blank %}
-              {{ section.settings.opening_image_two | image_url: width: 1500 | image_tag: widths: '500, 750, 1000, 1250, 1500', sizes: '(min-width: 750px) 42vw, 50vw', loading: 'eager', alt: section.settings.opening_alt_two }}
-            {% else %}
-              <div class="hoh-image-placeholder">Select the featured look image</div>
-            {% endif %}
-            <figcaption>{{ section.settings.opening_caption_two | escape }}</figcaption>
-          </figure>
+          {% endfor %}
         </div>
+      </section>
+
+      <section class="hoh-section" aria-labelledby="hoh-title-{{ section.id }}">
         <div class="hoh-label">{{ section.settings.opening_label | escape }}</div>
         <h1 id="hoh-title-{{ section.id }}">{{ section.settings.opening_heading | escape }}</h1>
         <p class="hoh-intro">{{ section.settings.opening_intro | escape }}</p>
@@ -59,8 +65,8 @@
           </div>
         </div>
         <p>{{ section.settings.shop_intro | escape }}</p>
-        <div class="hoh-grid3">
-          {% for i in (1..3) %}
+        <div class="hoh-grid4">
+          {% for i in (1..4) %}
             {% capture product_key %}product_{{ i }}{% endcapture %}
             {% assign featured_product = section.settings[product_key] %}
             {% if featured_product != blank %}
@@ -69,9 +75,9 @@
                 {% assign product_image_override = section.settings[product_image_key] %}
                 <a class="hoh-photo" href="{{ featured_product.url }}">
                   {% if product_image_override != blank %}
-                    {{ product_image_override | image_url: width: 1000 | image_tag: widths: '400, 600, 800, 1000', sizes: '(min-width: 750px) 33vw, 33vw', loading: 'lazy', alt: featured_product.title }}
+                    {{ product_image_override | image_url: width: 1000 | image_tag: widths: '400, 600, 800, 1000', sizes: '(min-width: 901px) 25vw, 50vw', loading: 'lazy', alt: featured_product.title }}
                   {% elsif featured_product.featured_image != blank %}
-                    {{ featured_product.featured_image | image_url: width: 1000 | image_tag: widths: '400, 600, 800, 1000', sizes: '(min-width: 750px) 33vw, 33vw', loading: 'lazy', alt: featured_product.title }}
+                    {{ featured_product.featured_image | image_url: width: 1000 | image_tag: widths: '400, 600, 800, 1000', sizes: '(min-width: 901px) 25vw, 50vw', loading: 'lazy', alt: featured_product.title }}
                   {% endif %}
                 </a>
                 <a class="hoh-name" href="{{ featured_product.url }}">{{ featured_product.title | escape }}</a>
@@ -94,32 +100,9 @@
       </section>
     </div>
 
-    <!-- Craft details and values -->
+    <!-- Values -->
     <div class="hoh-chapter">
-      <section aria-labelledby="hoh-details-title-{{ section.id }}">
-        <div class="hoh-label">{{ section.settings.details_label | escape }}</div>
-        <h2 id="hoh-details-title-{{ section.id }}">{{ section.settings.details_heading | escape }}</h2>
-        <p class="hoh-intro">{{ section.settings.details_intro | escape }}</p>
-        <div class="hoh-grid3">
-          {% assign detail_index = 0 %}
-          {% for block in section.blocks %}
-            {% if block.type == 'detail' %}
-              {% assign detail_index = detail_index | plus: 1 %}
-              <article class="hoh-story" {{ block.shopify_attributes }}>
-                {% if block.settings.image != blank %}
-                  {{ block.settings.image | image_url: width: 1000 | image_tag: widths: '400, 600, 800, 1000', sizes: '(min-width: 750px) 33vw, 100vw', loading: 'lazy', alt: block.settings.alt | default: block.settings.title }}
-                {% else %}
-                  <div class="hoh-image-placeholder">Add craft detail image</div>
-                {% endif %}
-                <h3>{{ block.settings.title | escape }}</h3>
-                <p>{{ block.settings.text | escape }}</p>
-              </article>
-            {% endif %}
-          {% endfor %}
-        </div>
-      </section>
-
-      <section class="hoh-section hoh-values" aria-labelledby="hoh-values-title-{{ section.id }}">
+      <section class="hoh-values" aria-labelledby="hoh-values-title-{{ section.id }}">
         <div class="hoh-label">{{ section.settings.values_label | escape }}</div>
         <h2 id="hoh-values-title-{{ section.id }}">{{ section.settings.values_heading | escape }}</h2>
         <div class="hoh-principles">
@@ -224,38 +207,23 @@
         {% if wa_number == blank and request.design_mode %}
           <p class="hoh-warn">Add a WhatsApp number with country code in this section's settings (for example 918800103552).</p>
         {% endif %}
-        {% if wa_options.size > 0 %}
-          <div class="hoh-grid2 hoh-contact">
-            {% for block in wa_options %}
-              <article {{ block.shopify_attributes }}>
-                <h3>{{ block.settings.title | escape }}</h3>
-                <p>{{ block.settings.text | escape }}</p>
-                {% if wa_number != blank %}
-                  <a class="hoh-btn hoh-btn-secondary hoh-wa-link" data-hoh-wa data-message="{{ block.settings.message | escape }}" href="https://wa.me/{{ wa_number }}?text={{ block.settings.message | url_encode }}" target="_blank" rel="noopener noreferrer">{{ block.settings.button_label | escape }}</a>
-                {% endif %}
-              </article>
-            {% endfor %}
-          </div>
-        {% else %}
-          <div class="hoh-grid2 hoh-contact">
-            <article>
-              <h3>Ask about size or fabric</h3>
-              <p>Send the product name and what you’d like to know.</p>
-              {% assign size_message = "Hi! I'd like to ask about the size or fabric of a piece." %}
-              {% if wa_number != blank %}
-                <a class="hoh-btn hoh-btn-secondary hoh-wa-link" data-hoh-wa data-message="{{ size_message | escape }}" href="https://wa.me/{{ wa_number }}?text={{ size_message | url_encode }}" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
-              {% endif %}
-            </article>
-            <article>
-              <h3>Ask about a change</h3>
-              <p>Tell us the piece and the adjustment you have in mind.</p>
-              {% assign change_message = "Hi! I'd like to ask about customising a piece." %}
-              {% if wa_number != blank %}
-                <a class="hoh-btn hoh-btn-secondary hoh-wa-link" data-hoh-wa data-message="{{ change_message | escape }}" href="https://wa.me/{{ wa_number }}?text={{ change_message | url_encode }}" target="_blank" rel="noopener noreferrer">Ask about customising</a>
-              {% endif %}
-            </article>
-          </div>
-        {% endif %}
+        <div class="hoh-contact">
+          <article>
+            <div class="hoh-grid2 hoh-contact-topics">
+              <div>
+                <h3>{{ section.settings.help_topic_title_1 | escape }}</h3>
+                <p>{{ section.settings.help_topic_text_1 | escape }}</p>
+              </div>
+              <div>
+                <h3>{{ section.settings.help_topic_title_2 | escape }}</h3>
+                <p>{{ section.settings.help_topic_text_2 | escape }}</p>
+              </div>
+            </div>
+            {% if wa_number != blank %}
+              <a class="hoh-btn hoh-btn-secondary hoh-wa-link" data-hoh-wa data-message="{{ section.settings.help_message | escape }}" href="https://wa.me/{{ wa_number }}?text={{ section.settings.help_message | url_encode }}" target="_blank" rel="noopener noreferrer">{{ section.settings.help_button_label | escape }}</a>
+            {% endif %}
+          </article>
+        </div>
         {% if section.settings.whatsapp_note != blank %}<p class="hoh-fine">{{ section.settings.whatsapp_note | escape }}</p>{% endif %}
       </section>
 
@@ -264,7 +232,7 @@
         <div class="hoh-label">{{ section.settings.collections_label | escape }}</div>
         <h2 id="hoh-collections-title-{{ section.id }}">{{ section.settings.collections_heading | escape }}</h2>
         <p class="hoh-intro">{{ section.settings.collections_intro | escape }}</p>
-        <div class="hoh-grid3 hoh-collection-links">
+        <div class="hoh-grid4 hoh-collection-links">
           {% assign collection_link_count = 0 %}
           {% for block in section.blocks %}
             {% if block.type == 'collection_link' %}
@@ -276,7 +244,7 @@
             {% endif %}
           {% endfor %}
           {% if collection_link_count == 0 %}
-            {% for i in (1..3) %}
+            {% for i in (1..4) %}
               {% capture collection_key %}collection_{{ i }}{% endcapture %}
               {% capture collection_title_key %}collection_title_{{ i }}{% endcapture %}
               {% capture collection_subtitle_key %}collection_subtitle_{{ i }}{% endcapture %}
@@ -333,13 +301,11 @@
 .hoh-first{padding-top:1.25rem}
 .hoh-section{margin-top:2.5rem}
 .hoh-intro{margin-bottom:1.3rem}
-.hoh-hero{display:grid;grid-template-columns:1.16fr .84fr;gap:.55rem;margin-bottom:1.4rem}
-.hoh-hero img,.hoh-hero .hoh-image-placeholder{height:clamp(210px,40vw,510px);object-position:center}
-.hoh-hero figure:nth-child(2) img{object-position:center 27%}
 .hoh-btn{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:.6rem 1.05rem;background:var(--hoh-green);border:1px solid var(--hoh-green);color:#fff!important;text-decoration:none;font-weight:700;border-radius:1px}
 .hoh-btn-secondary{background:transparent;color:var(--hoh-green)!important}
 .hoh-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .hoh-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.hoh-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
 .hoh-shop .hoh-shophead{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
 .hoh-shop .hoh-photo{display:block}
 .hoh-shop .hoh-photo img{aspect-ratio:4/5;object-position:center 23%}
@@ -367,8 +333,9 @@
 .hoh-choice small{display:block;font:400 clamp(.9rem,1.1vw,1.05rem)/1.4 Inter,Arial,sans-serif;color:var(--hoh-green);margin-top:.35rem}
 .hoh-pad{margin-top:1rem}
 .hoh-helpbox{background:#e9eee7;padding:clamp(1.5rem,2.8vw,2.4rem)}
-.hoh-contact article{padding:clamp(1.25rem,2vw,1.9rem);background:#fffefa;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:100%}
+.hoh-contact article{padding:clamp(1.25rem,2vw,1.9rem);background:#fffefa;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
 .hoh-contact h3{font-size:clamp(1.55rem,2.2vw,2rem);margin:0 0 .45rem}
+.hoh-contact-topics{width:100%;gap:1.5rem}
 .hoh-contact .hoh-btn{margin-top:1rem;padding:.85rem 1.2rem;font-size:clamp(1rem,1.35vw,1.25rem);font-weight:500}
 .hoh-wa-icon{width:34px;height:34px;margin-bottom:.5rem}
 .hoh-wa-icon svg{width:100%;height:100%;fill:none;stroke:var(--hoh-green);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -380,6 +347,7 @@
 .hoh-empty-product .hoh-image-placeholder{aspect-ratio:4/5}
 .hoh-rule{border-top:1px solid var(--hoh-line);padding-top:2.1rem;margin-top:2.8rem}
 @media(max-width:900px){
+  .hoh-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hoh-chapter{padding-left:.9rem;padding-right:.9rem}
   .hoh-craft-page h1{font-size:clamp(2.8rem,8vw,5rem)}
 }
@@ -389,14 +357,13 @@
   .hoh-section{margin-top:2rem}
   .hoh-grid3{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
   .hoh-grid2{grid-template-columns:1fr;gap:.85rem}
+  .hoh-grid4{gap:.7rem}
   .hoh-collection-links{grid-template-columns:1fr;gap:.65rem;margin-bottom:1.5rem}
   .hoh-choice{min-height:0;padding:.85rem .9rem;font-size:1.2rem}
   .hoh-choice small{font-size:.85rem}
   .hoh-contact{grid-template-columns:1fr;gap:.8rem}
   .hoh-contact article{padding:1.1rem}
-  .hoh-hero{grid-template-columns:1fr;gap:.75rem;margin-bottom:1.1rem}
-  .hoh-hero img,.hoh-hero .hoh-image-placeholder{height:auto;aspect-ratio:1.45}
-  .hoh-styling{grid-template-columns:1fr;gap:1rem}
+      .hoh-styling{grid-template-columns:1fr;gap:1rem}
   .hoh-styling img,.hoh-styling .hoh-image-placeholder{aspect-ratio:1.75}
   .hoh-fit{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
   .hoh-shop .hoh-name{font-size:1rem}
@@ -411,8 +378,8 @@
 }
 @media(max-width:380px){
   .hoh-chapter{padding-left:.65rem;padding-right:.65rem}
-  .hoh-grid3{gap:.5rem}
-  .hoh-grid3 .hoh-choice{padding:.75rem .65rem}
+  .hoh-grid3,.hoh-grid4{gap:.5rem}
+  .hoh-collection-links .hoh-choice{padding:.75rem .65rem}
   .hoh-fit{grid-template-columns:1fr}
   .hoh-craft-page h1{font-size:2.55rem}
 }
@@ -476,44 +443,6 @@
       "id": "styling_text_3",
       "label": "Evening caption",
       "default": "Add a statement accessory."
-    },
-    {
-      "type": "header",
-      "content": "Opening images"
-    },
-    {
-      "type": "image_picker",
-      "id": "opening_image_one",
-      "label": "Left image — workshop"
-    },
-    {
-      "type": "text",
-      "id": "opening_alt_one",
-      "label": "Left image alt text",
-      "default": "Hand-finishing a garment in the workshop"
-    },
-    {
-      "type": "text",
-      "id": "opening_caption_one",
-      "label": "Left image caption",
-      "default": "A look inside the workshop"
-    },
-    {
-      "type": "image_picker",
-      "id": "opening_image_two",
-      "label": "Right image — featured look"
-    },
-    {
-      "type": "text",
-      "id": "opening_alt_two",
-      "label": "Right image alt text",
-      "default": "Model wearing a featured Haus of Handmade look"
-    },
-    {
-      "type": "text",
-      "id": "opening_caption_two",
-      "label": "Right image caption",
-      "default": "Featured look · sample"
     },
     {
       "type": "header",
@@ -581,6 +510,11 @@
       "label": "Featured product 3"
     },
     {
+      "type": "product",
+      "id": "product_4",
+      "label": "Featured product 4"
+    },
+    {
       "type": "text",
       "id": "product_detail_1",
       "label": "Product 1 descriptor",
@@ -597,6 +531,11 @@
       "id": "product_detail_3",
       "label": "Product 3 descriptor",
       "default": "Black silhouette"
+    },
+    {
+      "type": "text",
+      "id": "product_detail_4",
+      "label": "Product 4 descriptor"
     },
     {
       "type": "text",
@@ -720,18 +659,6 @@
       "default": true
     },
     {
-      "type": "textarea",
-      "id": "default_message",
-      "label": "Default WhatsApp message",
-      "default": "Hi! I'd like to know more about customising a piece."
-    },
-    {
-      "type": "text",
-      "id": "default_button_label",
-      "label": "Default button label",
-      "default": "Chat on WhatsApp"
-    },
-    {
       "type": "text",
       "id": "help_label",
       "label": "Eyebrow",
@@ -748,6 +675,42 @@
       "id": "help_intro",
       "label": "Intro",
       "default": "Ask about sizing, fabric or a change you’d like to make. The team can tell you what’s possible for that piece before you order."
+    },
+    {
+      "type": "text",
+      "id": "help_topic_title_1",
+      "label": "Topic 1 title",
+      "default": "Ask about size or fabric"
+    },
+    {
+      "type": "textarea",
+      "id": "help_topic_text_1",
+      "label": "Topic 1 text",
+      "default": "Send the product name and what you’d like to know."
+    },
+    {
+      "type": "text",
+      "id": "help_topic_title_2",
+      "label": "Topic 2 title",
+      "default": "Ask about a change"
+    },
+    {
+      "type": "textarea",
+      "id": "help_topic_text_2",
+      "label": "Topic 2 text",
+      "default": "Tell us the piece and the adjustment you have in mind."
+    },
+    {
+      "type": "text",
+      "id": "help_button_label",
+      "label": "Button label",
+      "default": "Ask on WhatsApp"
+    },
+    {
+      "type": "textarea",
+      "id": "help_message",
+      "label": "Pre-filled WhatsApp message",
+      "default": "Hi! I’d like to ask about size, fabric or a change to a piece."
     },
     {
       "type": "text",
@@ -852,6 +815,23 @@
       "id": "collection_subtitle_3",
       "label": "Card 3 subtitle",
       "default": "Explore the colour edit"
+    },
+    {
+      "type": "collection",
+      "id": "collection_4",
+      "label": "Fourth collection"
+    },
+    {
+      "type": "text",
+      "id": "collection_title_4",
+      "label": "Card 4 title",
+      "default": "Best Sellers"
+    },
+    {
+      "type": "text",
+      "id": "collection_subtitle_4",
+      "label": "Card 4 subtitle",
+      "default": "Explore best sellers"
     },
     {
       "type": "range",
@@ -1005,7 +985,7 @@
     },
     {
       "type": "whatsapp_option",
-      "name": "WhatsApp enquiry card",
+      "name": "Old WhatsAp",
       "settings": [
         {
           "type": "select",
@@ -1095,6 +1075,13 @@
           "type": "detail"
         },
         {
+          "type": "detail",
+          "settings": {
+            "title": "Fabric and finish",
+            "text": "Look closely at the texture, fall and finish of the piece."
+          }
+        },
+        {
           "type": "principle",
           "settings": {
             "title": "Made in small batches",
@@ -1134,26 +1121,6 @@
           "type": "fit"
         },
         {
-          "type": "whatsapp_option",
-          "settings": {
-            "icon": "chat",
-            "title": "Ask about size or fabric",
-            "text": "Send the product name and what you’d like to know.",
-            "button_label": "Ask on WhatsApp",
-            "message": "Hi! I have an enquiry about Haus of Handmade."
-          }
-        },
-        {
-          "type": "whatsapp_option",
-          "settings": {
-            "icon": "needle",
-            "title": "Ask about a change",
-            "text": "Tell us the piece and the adjustment you have in mind.",
-            "button_label": "Ask about customising",
-            "message": "Hi! I'd like to customise a piece from Haus of Handmade."
-          }
-        },
-        {
           "type": "collection_link",
           "settings": {
             "title": "Tops & Shirts",
@@ -1172,6 +1139,13 @@
           "settings": {
             "title": "Monochrome",
             "subtitle": "Explore the colour edit"
+          }
+        },
+        {
+          "type": "collection_link",
+          "settings": {
+            "title": "Best Sellers",
+            "subtitle": "Explore best sellers"
           }
         }
       ]
