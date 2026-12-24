@@ -141,7 +141,7 @@
       ],
       "custom_css": [
         "@media (max-width: 768px) {.oc-hero {height: 65vh; }}",
-        ".hoh-story h3 {margin: 0 .45rem;}"
+        ".hoh-story h3 {margin: 0 0rem;}"
       ],
       "name": "ourcrafttest",
       "settings": {
