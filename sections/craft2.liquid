@@ -28,32 +28,21 @@
         <div class="hoh-label">{{ section.settings.details_label | escape }}</div>
         <h2 id="hoh-details-title-{{ section.id }}">{{ section.settings.details_heading | escape }}</h2>
         <p class="hoh-intro">{{ section.settings.details_intro | escape }}</p>
-        <a class="hoh-btn hoh-top-cta" href="#hoh-pieces-{{ section.id }}">{{ section.settings.opening_button | escape }}</a>
         <div class="hoh-grid4">
           {% assign detail_index = 0 %}
           {% for block in section.blocks %}
             {% if block.type == 'detail' %}
               {% assign detail_index = detail_index | plus: 1 %}
-              {% assign story_product = block.settings.product %}
               <article class="hoh-story" {{ block.shopify_attributes }}>
                 {% assign image_loading = 'lazy' %}
                 {% if detail_index <= 2 %}{% assign image_loading = 'eager' %}{% endif %}
                 {% if block.settings.image != blank %}
-                  {% if story_product != blank %}<a class="hoh-story-photo" href="{{ story_product.url }}">{% endif %}
                   {{ block.settings.image | image_url: width: 1000 | image_tag: widths: '400, 600, 800, 1000', sizes: '(min-width: 901px) 25vw, 50vw', loading: image_loading, alt: block.settings.alt | default: block.settings.title }}
-                  {% if story_product != blank %}</a>{% endif %}
                 {% else %}
                   <div class="hoh-image-placeholder">Add craft detail image</div>
                 {% endif %}
                 <h3>{{ block.settings.title | escape }}</h3>
                 <p>{{ block.settings.text | escape }}</p>
-                {% if story_product != blank %}
-                  <a class="hoh-story-shop" href="{{ story_product.url }}">
-                    {{ block.settings.link_label | default: 'Shop this shirt' | escape }} ·
-                    {% if story_product.price_varies %}From {% endif %}{{ story_product.price | money }}
-                    {% unless story_product.available %} · Sold out{% endunless %}
-                  </a>
-                {% endif %}
               </article>
             {% endif %}
           {% endfor %}
@@ -314,11 +303,9 @@
 .hoh-intro{margin-bottom:1.3rem}
 .hoh-btn{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:.6rem 1.05rem;background:var(--hoh-green);border:1px solid var(--hoh-green);color:#fff!important;text-decoration:none;font-weight:700;border-radius:1px}
 .hoh-btn-secondary{background:transparent;color:var(--hoh-green)!important}
-.hoh-top-cta{margin-bottom:1.3rem}
 .hoh-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .hoh-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .hoh-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
-.hoh-shop{scroll-margin-top:6rem}
 .hoh-shop .hoh-shophead{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
 .hoh-shop .hoh-photo{display:block}
 .hoh-shop .hoh-photo img{aspect-ratio:4/5;object-position:center 23%}
@@ -330,8 +317,6 @@
 .hoh-story img,.hoh-story .hoh-image-placeholder{aspect-ratio:5/4;width:100%}
 .hoh-story h3{margin:.65rem 0 .45rem}
 .hoh-story p{font-size:.95rem}
-.hoh-story-photo{display:block}
-.hoh-story-shop{display:inline-flex;flex-wrap:wrap;gap:.25rem;align-items:center;min-height:44px;font-size:.85rem;font-weight:700}
 .hoh-values .hoh-principles article{padding:1rem 0;border-top:1px solid var(--hoh-line)}
 .hoh-values .hoh-principles strong{display:block;color:var(--hoh-green);margin-bottom:.25rem;font:600 1rem/1.5 Inter,Arial,sans-serif}
 .hoh-values .hoh-principles p{font:400 1rem/1.52 Inter,Arial,sans-serif;margin:.25rem 0 0;color:var(--hoh-muted)}
@@ -378,7 +363,7 @@
   .hoh-choice small{font-size:.85rem}
   .hoh-contact{grid-template-columns:1fr;gap:.8rem}
   .hoh-contact article{padding:1.1rem}
-  .hoh-styling{grid-template-columns:1fr;gap:1rem}
+      .hoh-styling{grid-template-columns:1fr;gap:1rem}
   .hoh-styling img,.hoh-styling .hoh-image-placeholder{aspect-ratio:1.75}
   .hoh-fit{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
   .hoh-shop .hoh-name{font-size:1rem}
@@ -404,142 +389,598 @@
 {
   "name": "Our Craft Full Page",
   "settings": [
-    { "type": "header", "content": "Ways to wear it — fallback cards" },
-    { "type": "image_picker", "id": "styling_image_1", "label": "Morning image" },
-    { "type": "text", "id": "styling_title_1", "label": "Morning title", "default": "Morning" },
-    { "type": "text", "id": "styling_text_1", "label": "Morning caption", "default": "Flats and a tote for an easy start." },
-    { "type": "image_picker", "id": "styling_image_2", "label": "Midday image" },
-    { "type": "text", "id": "styling_title_2", "label": "Midday title", "default": "Midday" },
-    { "type": "text", "id": "styling_text_2", "label": "Midday caption", "default": "Keep the layers light and simple." },
-    { "type": "image_picker", "id": "styling_image_3", "label": "Evening image" },
-    { "type": "text", "id": "styling_title_3", "label": "Evening title", "default": "Evening" },
-    { "type": "text", "id": "styling_text_3", "label": "Evening caption", "default": "Add a statement accessory." },
-
-    { "type": "header", "content": "Opening copy" },
-    { "type": "text", "id": "opening_label", "label": "Eyebrow", "default": "Our Craft" },
-    { "type": "text", "id": "opening_heading", "label": "Heading", "default": "See how it’s made." },
-    { "type": "textarea", "id": "opening_intro", "label": "Intro", "default": "From the fabric we choose to the last stitch, small details make a piece feel like yours. Take a closer look, then find something you’ll want to wear." },
-    { "type": "text", "id": "opening_button", "label": "Button label", "default": "Shop the pieces" },
-
-    { "type": "header", "content": "Featured products" },
-    { "type": "text", "id": "shop_label", "label": "Eyebrow", "default": "The edit" },
-    { "type": "text", "id": "shop_heading", "label": "Heading", "default": "Start with these pieces" },
-    { "type": "textarea", "id": "shop_intro", "label": "Intro", "default": "A few ways to wear Haus of Handmade, from everyday shirts to a statement top." },
-    { "type": "product", "id": "product_1", "label": "Featured product 1" },
-    { "type": "product", "id": "product_2", "label": "Featured product 2" },
-    { "type": "product", "id": "product_3", "label": "Featured product 3" },
-    { "type": "product", "id": "product_4", "label": "Featured product 4" },
-    { "type": "text", "id": "product_detail_1", "label": "Product 1 descriptor", "default": "Cotton poplin" },
-    { "type": "text", "id": "product_detail_2", "label": "Product 2 descriptor", "default": "Embroidered detail" },
-    { "type": "text", "id": "product_detail_3", "label": "Product 3 descriptor", "default": "Black silhouette" },
-    { "type": "text", "id": "product_detail_4", "label": "Product 4 descriptor" },
-    { "type": "text", "id": "product_link_label", "label": "Product link label", "default": "View piece" },
-    { "type": "url", "id": "best_sellers_url", "label": "Best Sellers collection URL" },
-    { "type": "text", "id": "best_sellers_label", "label": "Best Sellers button label", "default": "Browse Best Sellers" },
-
-    { "type": "header", "content": "Craft details" },
-    { "type": "text", "id": "details_label", "label": "Eyebrow", "default": "Look closer" },
-    { "type": "text", "id": "details_heading", "label": "Heading", "default": "The work behind the detail" },
-    { "type": "textarea", "id": "details_intro", "label": "Intro", "default": "The finish is part of the design. Look closely at the embroidery, the fabric and the places where the pieces come together." },
-
-    { "type": "header", "content": "Brand principles" },
-    { "type": "text", "id": "values_label", "label": "Eyebrow", "default": "Why we make it this way" },
-    { "type": "text", "id": "values_heading", "label": "Heading", "default": "Made with care, worn your way" },
-
-    { "type": "header", "content": "Styling gallery" },
-    { "type": "text", "id": "styling_label", "label": "Eyebrow", "default": "Ways to wear it" },
-    { "type": "text", "id": "styling_heading", "label": "Heading", "default": "One piece, three plans" },
-    { "type": "textarea", "id": "styling_intro", "label": "Intro", "default": "The right piece can work across your day. Here are three ways to make it your own." },
-
-    { "type": "header", "content": "Fit gallery" },
-    { "type": "text", "id": "fit_label", "label": "Eyebrow", "default": "Fit & sizing" },
-    { "type": "text", "id": "fit_heading", "label": "Heading", "default": "See how it sits and moves" },
-    { "type": "textarea", "id": "fit_intro", "label": "Intro", "default": "Use these fit views to look at length, fall and silhouette. For measurements, use the size guide on the piece you’re shopping." },
-    { "type": "text", "id": "fit_button", "label": "Fit button label", "default": "Ask us about fit" },
-
-    { "type": "header", "content": "WhatsApp contact" },
-    { "type": "text", "id": "whatsapp_number", "label": "WhatsApp number", "info": "Include country code, e.g. 918800103552. Spaces, +, dashes and brackets are removed." },
-    { "type": "checkbox", "id": "include_page_link", "label": "Append current page URL to WhatsApp message", "default": true },
-    { "type": "text", "id": "help_label", "label": "Eyebrow", "default": "Talk to us" },
-    { "type": "text", "id": "help_heading", "label": "Heading", "default": "Need a hand choosing?" },
-    { "type": "textarea", "id": "help_intro", "label": "Intro", "default": "Ask about sizing, fabric or a change you’d like to make. The team can tell you what’s possible for that piece before you order." },
-    { "type": "text", "id": "help_topic_title_1", "label": "Topic 1 title", "default": "Ask about size or fabric" },
-    { "type": "textarea", "id": "help_topic_text_1", "label": "Topic 1 text", "default": "Send the product name and what you’d like to know." },
-    { "type": "text", "id": "help_topic_title_2", "label": "Topic 2 title", "default": "Ask about a change" },
-    { "type": "textarea", "id": "help_topic_text_2", "label": "Topic 2 text", "default": "Tell us the piece and the adjustment you have in mind." },
-    { "type": "text", "id": "help_button_label", "label": "Button label", "default": "Ask on WhatsApp" },
-    { "type": "textarea", "id": "help_message", "label": "Pre-filled WhatsApp message", "default": "Hi! I’d like to ask about size, fabric or a change to a piece." },
-    { "type": "text", "id": "whatsapp_note", "label": "Small note (optional)" },
-
-    { "type": "header", "content": "Collections and closing CTA" },
-    { "type": "text", "id": "collections_label", "label": "Eyebrow", "default": "Keep exploring" },
-    { "type": "text", "id": "collections_heading", "label": "Heading", "default": "Shop by collection" },
-    { "type": "textarea", "id": "collections_intro", "label": "Intro", "default": "Go straight to the kind of piece you’re looking for." },
-    { "type": "text", "id": "finish_heading", "label": "Closing heading", "default": "Find your next piece" },
-    { "type": "text", "id": "finish_button", "label": "Closing button label", "default": "Browse Best Sellers" },
-    { "type": "url", "id": "finish_button_url", "label": "Closing button link", "info": "Choose the destination for the Find your next piece button." },
-
-    { "type": "header", "content": "Page colours and width" },
-    { "type": "header", "content": "Collection cards — fallback" },
-    { "type": "collection", "id": "collection_1", "label": "Tops & Shirts collection" },
-    { "type": "text", "id": "collection_title_1", "label": "Card 1 title", "default": "Tops & Shirts" },
-    { "type": "text", "id": "collection_subtitle_1", "label": "Card 1 subtitle", "default": "Explore tops and shirts" },
-    { "type": "collection", "id": "collection_2", "label": "Co-ords collection" },
-    { "type": "text", "id": "collection_title_2", "label": "Card 2 title", "default": "Co-ords" },
-    { "type": "text", "id": "collection_subtitle_2", "label": "Card 2 subtitle", "default": "Explore matching sets" },
-    { "type": "collection", "id": "collection_3", "label": "Monochrome collection" },
-    { "type": "text", "id": "collection_title_3", "label": "Card 3 title", "default": "Monochrome" },
-    { "type": "text", "id": "collection_subtitle_3", "label": "Card 3 subtitle", "default": "Explore the colour edit" },
-    { "type": "collection", "id": "collection_4", "label": "Fourth collection" },
-    { "type": "text", "id": "collection_title_4", "label": "Card 4 title", "default": "Best Sellers" },
-    { "type": "text", "id": "collection_subtitle_4", "label": "Card 4 subtitle", "default": "Explore best sellers" },
-    { "type": "range", "id": "page_width", "label": "Content max width", "min": 900, "max": 1600, "step": 20, "unit": "px", "default": 1600 },
-    { "type": "color", "id": "paper_color", "label": "Page background", "default": "#fffdf8" },
-    { "type": "color", "id": "ink_color", "label": "Main text", "default": "#202821" },
-    { "type": "color", "id": "muted_color", "label": "Secondary text", "default": "#485349" },
-    { "type": "color", "id": "green_color", "label": "Accent green", "default": "#28473a" },
-    { "type": "color", "id": "cream_color", "label": "Cream panels", "default": "#e9efe6" },
-    { "type": "color", "id": "line_color", "label": "Divider lines", "default": "#d8ddd2" },
-    { "type": "color", "id": "warm_color", "label": "Closing CTA background", "default": "#f3e9df" }
+    {
+      "type": "header",
+      "content": "Ways to wear it — fallback cards"
+    },
+    {
+      "type": "image_picker",
+      "id": "styling_image_1",
+      "label": "Morning image"
+    },
+    {
+      "type": "text",
+      "id": "styling_title_1",
+      "label": "Morning title",
+      "default": "Morning"
+    },
+    {
+      "type": "text",
+      "id": "styling_text_1",
+      "label": "Morning caption",
+      "default": "Flats and a tote for an easy start."
+    },
+    {
+      "type": "image_picker",
+      "id": "styling_image_2",
+      "label": "Midday image"
+    },
+    {
+      "type": "text",
+      "id": "styling_title_2",
+      "label": "Midday title",
+      "default": "Midday"
+    },
+    {
+      "type": "text",
+      "id": "styling_text_2",
+      "label": "Midday caption",
+      "default": "Keep the layers light and simple."
+    },
+    {
+      "type": "image_picker",
+      "id": "styling_image_3",
+      "label": "Evening image"
+    },
+    {
+      "type": "text",
+      "id": "styling_title_3",
+      "label": "Evening title",
+      "default": "Evening"
+    },
+    {
+      "type": "text",
+      "id": "styling_text_3",
+      "label": "Evening caption",
+      "default": "Add a statement accessory."
+    },
+    {
+      "type": "header",
+      "content": "Opening copy"
+    },
+    {
+      "type": "text",
+      "id": "opening_label",
+      "label": "Eyebrow",
+      "default": "Our Craft"
+    },
+    {
+      "type": "text",
+      "id": "opening_heading",
+      "label": "Heading",
+      "default": "See how it’s made."
+    },
+    {
+      "type": "textarea",
+      "id": "opening_intro",
+      "label": "Intro",
+      "default": "From the fabric we choose to the last stitch, small details make a piece feel like yours. Take a closer look, then find something you’ll want to wear."
+    },
+    {
+      "type": "text",
+      "id": "opening_button",
+      "label": "Button label",
+      "default": "Shop the pieces"
+    },
+    {
+      "type": "header",
+      "content": "Featured products"
+    },
+    {
+      "type": "text",
+      "id": "shop_label",
+      "label": "Eyebrow",
+      "default": "The edit"
+    },
+    {
+      "type": "text",
+      "id": "shop_heading",
+      "label": "Heading",
+      "default": "Start with these pieces"
+    },
+    {
+      "type": "textarea",
+      "id": "shop_intro",
+      "label": "Intro",
+      "default": "A few ways to wear Haus of Handmade, from everyday shirts to a statement top."
+    },
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "Featured product 1"
+    },
+    {
+      "type": "product",
+      "id": "product_2",
+      "label": "Featured product 2"
+    },
+    {
+      "type": "product",
+      "id": "product_3",
+      "label": "Featured product 3"
+    },
+    {
+      "type": "product",
+      "id": "product_4",
+      "label": "Featured product 4"
+    },
+    {
+      "type": "text",
+      "id": "product_detail_1",
+      "label": "Product 1 descriptor",
+      "default": "Cotton poplin"
+    },
+    {
+      "type": "text",
+      "id": "product_detail_2",
+      "label": "Product 2 descriptor",
+      "default": "Embroidered detail"
+    },
+    {
+      "type": "text",
+      "id": "product_detail_3",
+      "label": "Product 3 descriptor",
+      "default": "Black silhouette"
+    },
+    {
+      "type": "text",
+      "id": "product_detail_4",
+      "label": "Product 4 descriptor"
+    },
+    {
+      "type": "text",
+      "id": "product_link_label",
+      "label": "Product link label",
+      "default": "View piece"
+    },
+    {
+      "type": "url",
+      "id": "best_sellers_url",
+      "label": "Best Sellers collection URL"
+    },
+    {
+      "type": "text",
+      "id": "best_sellers_label",
+      "label": "Best Sellers button label",
+      "default": "Browse Best Sellers"
+    },
+    {
+      "type": "header",
+      "content": "Craft details"
+    },
+    {
+      "type": "text",
+      "id": "details_label",
+      "label": "Eyebrow",
+      "default": "Look closer"
+    },
+    {
+      "type": "text",
+      "id": "details_heading",
+      "label": "Heading",
+      "default": "The work behind the detail"
+    },
+    {
+      "type": "textarea",
+      "id": "details_intro",
+      "label": "Intro",
+      "default": "The finish is part of the design. Look closely at the embroidery, the fabric and the places where the pieces come together."
+    },
+    {
+      "type": "header",
+      "content": "Brand principles"
+    },
+    {
+      "type": "text",
+      "id": "values_label",
+      "label": "Eyebrow",
+      "default": "Why we make it this way"
+    },
+    {
+      "type": "text",
+      "id": "values_heading",
+      "label": "Heading",
+      "default": "Made with care, worn your way"
+    },
+    {
+      "type": "header",
+      "content": "Styling gallery"
+    },
+    {
+      "type": "text",
+      "id": "styling_label",
+      "label": "Eyebrow",
+      "default": "Ways to wear it"
+    },
+    {
+      "type": "text",
+      "id": "styling_heading",
+      "label": "Heading",
+      "default": "One piece, three plans"
+    },
+    {
+      "type": "textarea",
+      "id": "styling_intro",
+      "label": "Intro",
+      "default": "The right piece can work across your day. Here are three ways to make it your own."
+    },
+    {
+      "type": "header",
+      "content": "Fit gallery"
+    },
+    {
+      "type": "text",
+      "id": "fit_label",
+      "label": "Eyebrow",
+      "default": "Fit & sizing"
+    },
+    {
+      "type": "text",
+      "id": "fit_heading",
+      "label": "Heading",
+      "default": "See how it sits and moves"
+    },
+    {
+      "type": "textarea",
+      "id": "fit_intro",
+      "label": "Intro",
+      "default": "Use these fit views to look at length, fall and silhouette. For measurements, use the size guide on the piece you’re shopping."
+    },
+    {
+      "type": "text",
+      "id": "fit_button",
+      "label": "Fit button label",
+      "default": "Ask us about fit"
+    },
+    {
+      "type": "header",
+      "content": "WhatsApp contact"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "WhatsApp number",
+      "info": "Include country code, e.g. 918800103552. Spaces, +, dashes and brackets are removed."
+    },
+    {
+      "type": "checkbox",
+      "id": "include_page_link",
+      "label": "Append current page URL to WhatsApp message",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "help_label",
+      "label": "Eyebrow",
+      "default": "Talk to us"
+    },
+    {
+      "type": "text",
+      "id": "help_heading",
+      "label": "Heading",
+      "default": "Need a hand choosing?"
+    },
+    {
+      "type": "textarea",
+      "id": "help_intro",
+      "label": "Intro",
+      "default": "Ask about sizing, fabric or a change you’d like to make. The team can tell you what’s possible for that piece before you order."
+    },
+    {
+      "type": "text",
+      "id": "help_topic_title_1",
+      "label": "Topic 1 title",
+      "default": "Ask about size or fabric"
+    },
+    {
+      "type": "textarea",
+      "id": "help_topic_text_1",
+      "label": "Topic 1 text",
+      "default": "Send the product name and what you’d like to know."
+    },
+    {
+      "type": "text",
+      "id": "help_topic_title_2",
+      "label": "Topic 2 title",
+      "default": "Ask about a change"
+    },
+    {
+      "type": "textarea",
+      "id": "help_topic_text_2",
+      "label": "Topic 2 text",
+      "default": "Tell us the piece and the adjustment you have in mind."
+    },
+    {
+      "type": "text",
+      "id": "help_button_label",
+      "label": "Button label",
+      "default": "Ask on WhatsApp"
+    },
+    {
+      "type": "textarea",
+      "id": "help_message",
+      "label": "Pre-filled WhatsApp message",
+      "default": "Hi! I’d like to ask about size, fabric or a change to a piece."
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_note",
+      "label": "Small note (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Collections and closing CTA"
+    },
+    {
+      "type": "text",
+      "id": "collections_label",
+      "label": "Eyebrow",
+      "default": "Keep exploring"
+    },
+    {
+      "type": "text",
+      "id": "collections_heading",
+      "label": "Heading",
+      "default": "Shop by collection"
+    },
+    {
+      "type": "textarea",
+      "id": "collections_intro",
+      "label": "Intro",
+      "default": "Go straight to the kind of piece you’re looking for."
+    },
+    {
+      "type": "text",
+      "id": "finish_heading",
+      "label": "Closing heading",
+      "default": "Find your next piece"
+    },
+    {
+      "type": "text",
+      "id": "finish_button",
+      "label": "Closing button label",
+      "default": "Browse Best Sellers"
+    },
+    {
+      "type": "url",
+      "id": "finish_button_url",
+      "label": "Closing button link",
+      "info": "Choose the destination for the Find your next piece button."
+    },
+    {
+      "type": "header",
+      "content": "Page colours and width"
+    },
+    {
+      "type": "header",
+      "content": "Collection cards — fallback"
+    },
+    {
+      "type": "collection",
+      "id": "collection_1",
+      "label": "Tops & Shirts collection"
+    },
+    {
+      "type": "text",
+      "id": "collection_title_1",
+      "label": "Card 1 title",
+      "default": "Tops & Shirts"
+    },
+    {
+      "type": "text",
+      "id": "collection_subtitle_1",
+      "label": "Card 1 subtitle",
+      "default": "Explore tops and shirts"
+    },
+    {
+      "type": "collection",
+      "id": "collection_2",
+      "label": "Co-ords collection"
+    },
+    {
+      "type": "text",
+      "id": "collection_title_2",
+      "label": "Card 2 title",
+      "default": "Co-ords"
+    },
+    {
+      "type": "text",
+      "id": "collection_subtitle_2",
+      "label": "Card 2 subtitle",
+      "default": "Explore matching sets"
+    },
+    {
+      "type": "collection",
+      "id": "collection_3",
+      "label": "Monochrome collection"
+    },
+    {
+      "type": "text",
+      "id": "collection_title_3",
+      "label": "Card 3 title",
+      "default": "Monochrome"
+    },
+    {
+      "type": "text",
+      "id": "collection_subtitle_3",
+      "label": "Card 3 subtitle",
+      "default": "Explore the colour edit"
+    },
+    {
+      "type": "collection",
+      "id": "collection_4",
+      "label": "Fourth collection"
+    },
+    {
+      "type": "text",
+      "id": "collection_title_4",
+      "label": "Card 4 title",
+      "default": "Best Sellers"
+    },
+    {
+      "type": "text",
+      "id": "collection_subtitle_4",
+      "label": "Card 4 subtitle",
+      "default": "Explore best sellers"
+    },
+    {
+      "type": "range",
+      "id": "page_width",
+      "label": "Content max width",
+      "min": 900,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1600
+    },
+    {
+      "type": "color",
+      "id": "paper_color",
+      "label": "Page background",
+      "default": "#fffdf8"
+    },
+    {
+      "type": "color",
+      "id": "ink_color",
+      "label": "Main text",
+      "default": "#202821"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Secondary text",
+      "default": "#485349"
+    },
+    {
+      "type": "color",
+      "id": "green_color",
+      "label": "Accent green",
+      "default": "#28473a"
+    },
+    {
+      "type": "color",
+      "id": "cream_color",
+      "label": "Cream panels",
+      "default": "#e9efe6"
+    },
+    {
+      "type": "color",
+      "id": "line_color",
+      "label": "Divider lines",
+      "default": "#d8ddd2"
+    },
+    {
+      "type": "color",
+      "id": "warm_color",
+      "label": "Closing CTA background",
+      "default": "#f3e9df"
+    }
   ],
   "blocks": [
     {
       "type": "detail",
       "name": "Craft detail card",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "text", "id": "alt", "label": "Image alt text" },
-        { "type": "text", "id": "title", "label": "Title", "default": "Embroidery by hand" },
-        { "type": "textarea", "id": "text", "label": "Description", "default": "Stitchwork adds texture and gives the design its character." },
-        { "type": "product", "id": "product", "label": "Shop this piece (optional)" },
-        { "type": "text", "id": "link_label", "label": "Shop link label", "default": "Shop this shirt" }
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Image alt text"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Embroidery by hand"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Stitchwork adds texture and gives the design its character."
+        }
       ]
     },
     {
       "type": "principle",
       "name": "Brand principle",
       "settings": [
-        { "type": "text", "id": "title", "label": "Title", "default": "Made in small batches" },
-        { "type": "textarea", "id": "text", "label": "Description", "default": "We make fewer pieces of each style so there’s time to pay attention to the details." }
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Made in small batches"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "We make fewer pieces of each style so there’s time to pay attention to the details."
+        }
       ]
     },
     {
       "type": "styling",
       "name": "Styling image",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "text", "id": "alt", "label": "Image alt text" },
-        { "type": "text", "id": "title", "label": "Time of day", "default": "Morning" },
-        { "type": "textarea", "id": "text", "label": "Styling suggestion", "default": "Flats and a tote for an easy start." }
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Image alt text"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Time of day",
+          "default": "Morning"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Styling suggestion",
+          "default": "Flats and a tote for an easy start."
+        }
       ]
     },
     {
       "type": "fit",
       "name": "Fit image",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "text", "id": "alt", "label": "Image alt text" },
-        { "type": "text", "id": "title", "label": "Caption", "default": "Fuller fit view" }
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Image alt text"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Caption",
+          "default": "Fuller fit view"
+        }
       ]
     },
     {
@@ -552,25 +993,71 @@
           "label": "Icon",
           "default": "chat",
           "options": [
-            { "value": "needle", "label": "Needle" },
-            { "value": "chat", "label": "Chat" },
-            { "value": "ruler", "label": "Ruler" },
-            { "value": "gift", "label": "Gift" }
+            {
+              "value": "needle",
+              "label": "Needle"
+            },
+            {
+              "value": "chat",
+              "label": "Chat"
+            },
+            {
+              "value": "ruler",
+              "label": "Ruler"
+            },
+            {
+              "value": "gift",
+              "label": "Gift"
+            }
           ]
         },
-        { "type": "text", "id": "title", "label": "Card title", "default": "Ask about size or fabric" },
-        { "type": "textarea", "id": "text", "label": "Card description", "default": "Send the product name and what you’d like to know." },
-        { "type": "text", "id": "button_label", "label": "Button label", "default": "Ask on WhatsApp" },
-        { "type": "textarea", "id": "message", "label": "Pre-filled WhatsApp message", "default": "Hi! I have an enquiry about Haus of Handmade." }
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card title",
+          "default": "Ask about size or fabric"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Card description",
+          "default": "Send the product name and what you’d like to know."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Ask on WhatsApp"
+        },
+        {
+          "type": "textarea",
+          "id": "message",
+          "label": "Pre-filled WhatsApp message",
+          "default": "Hi! I have an enquiry about Haus of Handmade."
+        }
       ]
     },
     {
       "type": "collection_link",
       "name": "Collection link",
       "settings": [
-        { "type": "text", "id": "title", "label": "Title", "default": "Tops & Shirts" },
-        { "type": "text", "id": "subtitle", "label": "Small text", "default": "Explore tops and shirts" },
-        { "type": "url", "id": "url", "label": "Collection URL" }
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Tops & Shirts"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Small text",
+          "default": "Explore tops and shirts"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Collection URL"
+        }
       ]
     }
   ],
@@ -578,23 +1065,89 @@
     {
       "name": "Our Craft Full Page",
       "blocks": [
-        { "type": "detail" },
-        { "type": "detail" },
-        { "type": "detail" },
-        { "type": "detail", "settings": { "title": "Fabric and finish", "text": "Look closely at the texture, fall and finish of the piece." } },
-        { "type": "principle", "settings": { "title": "Made in small batches", "text": "We make fewer pieces of each style so there’s time to pay attention to the details." } },
-        { "type": "principle", "settings": { "title": "Comfort starts with the fabric", "text": "We consider feel, weight and movement when choosing fabric for a style." } },
-        { "type": "principle", "settings": { "title": "Fit is personal", "text": "Need a different length, sleeve or neckline? Ask us what can be adjusted on the piece you’re considering." } },
-        { "type": "styling" },
-        { "type": "styling" },
-        { "type": "styling" },
-        { "type": "fit" },
-        { "type": "fit" },
-        { "type": "fit" },
-        { "type": "collection_link", "settings": { "title": "Tops & Shirts", "subtitle": "Explore tops and shirts" } },
-        { "type": "collection_link", "settings": { "title": "Co-ords", "subtitle": "Explore matching sets" } },
-        { "type": "collection_link", "settings": { "title": "Monochrome", "subtitle": "Explore the colour edit" } },
-        { "type": "collection_link", "settings": { "title": "Best Sellers", "subtitle": "Explore best sellers" } }
+        {
+          "type": "detail"
+        },
+        {
+          "type": "detail"
+        },
+        {
+          "type": "detail"
+        },
+        {
+          "type": "detail",
+          "settings": {
+            "title": "Fabric and finish",
+            "text": "Look closely at the texture, fall and finish of the piece."
+          }
+        },
+        {
+          "type": "principle",
+          "settings": {
+            "title": "Made in small batches",
+            "text": "We make fewer pieces of each style so there’s time to pay attention to the details."
+          }
+        },
+        {
+          "type": "principle",
+          "settings": {
+            "title": "Comfort starts with the fabric",
+            "text": "We consider feel, weight and movement when choosing fabric for a style."
+          }
+        },
+        {
+          "type": "principle",
+          "settings": {
+            "title": "Fit is personal",
+            "text": "Need a different length, sleeve or neckline? Ask us what can be adjusted on the piece you’re considering."
+          }
+        },
+        {
+          "type": "styling"
+        },
+        {
+          "type": "styling"
+        },
+        {
+          "type": "styling"
+        },
+        {
+          "type": "fit"
+        },
+        {
+          "type": "fit"
+        },
+        {
+          "type": "fit"
+        },
+        {
+          "type": "collection_link",
+          "settings": {
+            "title": "Tops & Shirts",
+            "subtitle": "Explore tops and shirts"
+          }
+        },
+        {
+          "type": "collection_link",
+          "settings": {
+            "title": "Co-ords",
+            "subtitle": "Explore matching sets"
+          }
+        },
+        {
+          "type": "collection_link",
+          "settings": {
+            "title": "Monochrome",
+            "subtitle": "Explore the colour edit"
+          }
+        },
+        {
+          "type": "collection_link",
+          "settings": {
+            "title": "Best Sellers",
+            "subtitle": "Explore best sellers"
+          }
+        }
       ]
     }
   ]
