@@ -67,7 +67,9 @@
             "image": "shopify://shop_images/8_bcc8c7ce-76c0-4789-9efb-6f86e8e6ff82.png",
             "alt": "",
             "title": "Embroidery by hand",
-            "text": "Every detail, carefully embroidered by hand."
+            "text": "Every detail, carefully embroidered by hand.",
+            "product": "",
+            "link_label": "Shop this shirt"
           }
         },
         "detail_hc7zty": {
@@ -76,7 +78,9 @@
             "image": "shopify://shop_images/55.png",
             "alt": "",
             "title": "Stitching & Texturing",
-            "text": "Adding texture, dimension and character to the fabric."
+            "text": "Adding texture, dimension and character to the fabric.",
+            "product": "",
+            "link_label": "Shop this shirt"
           }
         },
         "detail_rBKpeK": {
@@ -85,7 +89,9 @@
             "image": "shopify://shop_images/66.png",
             "alt": "",
             "title": "Final Finishing",
-            "text": "A final and closer look at every detail."
+            "text": "A final and closer look at every detail.",
+            "product": "",
+            "link_label": "Shop this shirt"
           }
         },
         "detail_cLe7PQ": {
@@ -94,7 +100,9 @@
             "image": "shopify://shop_images/HauseofHandmade_20thjan26_-00163_697b19d1-53db-443d-95de-80e7c3232a5c.avif",
             "alt": "",
             "title": "The Final Piece",
-            "text": "The finished shirt, ready to be worn."
+            "text": "The finished shirt, ready to be worn.",
+            "product": "chintz-2-0-sequined-top",
+            "link_label": "Shop this shirt"
           }
         },
         "fit_B4KzdQ": {
