@@ -202,6 +202,7 @@
         "help_topic_title_2": "",
         "help_topic_text_2": "",
         "help_button_label": "Ask on WhatsApp",
+        "help_button_icon": "shopify://shop_images/Digital_Glyph_Black_RGB_2026.png",
         "help_message": "Hi! I’d like to ask about size, fabric or a change to a piece.",
         "whatsapp_note": "",
         "collections_label": "Keep exploring",
