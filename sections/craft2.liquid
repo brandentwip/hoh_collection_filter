@@ -205,7 +205,7 @@
             {% endif %}
           {% endfor %}
         </div>
-        <div class="hoh-pad"><a class="hoh-btn hoh-btn-secondary" href="#hoh-help-{{ section.id }}">{{ section.settings.fit_button | escape }}</a></div>
+        <div class="hoh-pad"><a class="hoh-btn hoh-btn-secondary" href="#hoh-help-{{ section.id }}" data-hoh-size-open aria-haspopup="dialog">{{ section.settings.fit_button | escape }}</a></div>
       </section>
     </div>
 
@@ -276,16 +276,79 @@
       </section>
     </div>
   </main>
+  <dialog class="hoh-size-dialog" data-hoh-size-dialog aria-labelledby="hoh-size-title-{{ section.id }}">
+    <div class="hoh-size-head">
+      <h2 id="hoh-size-title-{{ section.id }}">{{ section.settings.size_title | escape }}</h2>
+      <form method="dialog"><button class="hoh-size-close" aria-label="Close size guide">&times;</button></form>
+    </div>
+    <div class="hoh-size-body">
+      {% for t in (1..2) %}
+        {% if t == 1 %}
+          {% assign table_title = section.settings.size_top_title %}
+          {% assign table_data = section.settings.size_top_rows %}
+        {% else %}
+          {% assign table_title = section.settings.size_bottom_title %}
+          {% assign table_data = section.settings.size_bottom_rows %}
+        {% endif %}
+        {% if table_data != blank %}
+          {% assign rows = table_data | newline_to_br | split: '<br />' %}
+          <h3>{{ table_title | escape }}</h3>
+          <div class="hoh-size-scroll" tabindex="0" role="region" aria-label="{{ table_title | escape }}">
+            <table>
+              {% for row in rows %}
+                {% assign cells = row | strip_newlines | strip | split: '|' %}
+                <tr>
+                  {% for cell in cells %}
+                    {% if forloop.parentloop.first %}
+                      <th scope="col">{{ cell | strip | escape }}</th>
+                    {% elsif forloop.first %}
+                      <th scope="row">{{ cell | strip | escape }}</th>
+                    {% else %}
+                      <td>{{ cell | strip | escape }}</td>
+                    {% endif %}
+                  {% endfor %}
+                </tr>
+              {% endfor %}
+            </table>
+          </div>
+        {% endif %}
+      {% endfor %}
+      {% if section.settings.size_notes != blank %}
+        {% assign notes = section.settings.size_notes | newline_to_br | split: '<br />' %}
+        <ol>
+          {% for note in notes %}
+            <li>{{ note | strip_newlines | strip | escape }}</li>
+          {% endfor %}
+        </ol>
+      {% endif %}
+      {% if wa_number != blank %}
+        <a class="hoh-btn" data-hoh-wa data-message="{{ section.settings.size_message | escape }}" href="https://wa.me/{{ wa_number }}?text={{ section.settings.size_message | url_encode }}" target="_blank" rel="noopener noreferrer">{{ section.settings.size_wa_label | escape }}</a>
+      {% endif %}
+    </div>
+  </dialog>
 </div>
 
 <script>
 (function () {
   var root = document.getElementById('hoh-craft-{{ section.id }}');
   if (!root) return;
+
+  var dialog = root.querySelector('[data-hoh-size-dialog]');
+  var opener = root.querySelector('[data-hoh-size-open]');
+  if (dialog && opener && typeof dialog.showModal === 'function') {
+    opener.addEventListener('click', function (event) {
+      event.preventDefault();
+      dialog.showModal();
+    });
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+
   var help = root.querySelector('.hoh-helpbox');
   if (!help || help.getAttribute('data-append-page-link') !== 'true') return;
   var pageUrl = window.location.href;
-  help.querySelectorAll('[data-hoh-wa]').forEach(function (link) {
+  root.querySelectorAll('[data-hoh-wa]').forEach(function (link) {
     var message = link.getAttribute('data-message') || '';
     var number = '{{ wa_number }}';
     link.href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(message + '\n' + pageUrl);
@@ -398,6 +461,28 @@
   .hoh-fit{grid-template-columns:1fr}
   .hoh-craft-page h1{font-size:2.55rem}
 }
+html:has(.hoh-size-dialog[open]){overflow:hidden}
+.hoh-size-dialog{width:min(900px,calc(100% - 1.5rem));max-height:90vh;max-height:90dvh;margin:auto;padding:0;border:0;background:var(--hoh-paper);color:var(--hoh-ink);overscroll-behavior:contain}
+.hoh-size-dialog::backdrop{background:rgba(0,0,0,.55)}
+.hoh-size-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem 1rem;background:var(--hoh-paper);border-bottom:1px solid var(--hoh-line)}
+.hoh-craft-page .hoh-size-head h2{font-size:1.5rem;margin:0}
+.hoh-size-head form{margin:0}
+.hoh-size-close{width:44px;height:44px;border:0;background:transparent;color:var(--hoh-ink);font-size:1.8rem;line-height:1;cursor:pointer}
+.hoh-size-body{padding:1rem}
+.hoh-craft-page .hoh-size-body h3{font-size:1.15rem;margin:.4rem 0 .6rem}
+.hoh-size-scroll{overflow-x:auto;margin-bottom:1.4rem}
+.hoh-size-dialog table{width:100%;min-width:520px;margin:0;border-collapse:collapse;font-size:.85rem}
+.hoh-size-dialog th,.hoh-size-dialog td{padding:.4rem .5rem;border:1px solid var(--hoh-line);text-align:center;white-space:nowrap}
+.hoh-size-dialog th[scope="row"],.hoh-size-dialog th:first-child{position:sticky;left:0;background:var(--hoh-paper);text-align:left}
+.hoh-size-dialog ol{margin:0 0 1rem;padding-left:1.2rem;list-style:decimal;font-size:.85rem;color:var(--hoh-muted)}
+.hoh-size-dialog li{margin-bottom:.35rem}
+@media(max-width:620px){
+  .hoh-size-dialog{width:calc(100% - .75rem);max-width:calc(100% - .75rem)}
+  .hoh-size-body{padding:.75rem .5rem}
+  .hoh-size-dialog table{min-width:0;font-size:.7rem}
+  .hoh-size-dialog th,.hoh-size-dialog td{padding:.35rem .15rem}
+  .hoh-size-dialog th[scope="row"],.hoh-size-dialog th:first-child{white-space:normal;padding-left:.3rem}
+}
 {% endstylesheet %}
 
 {% schema %}
@@ -456,6 +541,16 @@
     { "type": "text", "id": "fit_heading", "label": "Heading", "default": "See how it sits and moves" },
     { "type": "textarea", "id": "fit_intro", "label": "Intro", "default": "Use these fit views to look at length, fall and silhouette. For measurements, use the size guide on the piece you’re shopping." },
     { "type": "text", "id": "fit_button", "label": "Fit button label", "default": "Ask us about fit" },
+
+    { "type": "header", "content": "Size guide popup" },
+    {"type": "text", "id": "size_title", "label": "Popup heading", "default": "Size guide"},
+    {"type": "text", "id": "size_top_title", "label": "Top table title", "default": "TOP WEAR (inches)"},
+    {"type": "textarea", "id": "size_top_rows", "label": "Top table (one row per line, separate values with |)", "default": "SIZE|XXS|XS|S|M|L|XL|XXL\nSHOULDER|14|14|14.5|15.5|16|17|17.5\nBUST|33|35|37|39|43|47|51\nHIP|37|39|41|43|47|51|55\nARMHOLE|16|16.5|17|18|19.5|21.5|23\nCOLLAR|15|15|15.5|16|17|17.5|18\nCUFF OPEN|8.5|8.5|9|9.5|10|10.5|11\nFRONT LENGTH|27|28|29|29|30|30|30\nSL LENGTH|23|23|23|23.5|23.5|24|24\n3/4 SL LENGTH|17|17|17|17|18|18|18"},
+    {"type": "text", "id": "size_bottom_title", "label": "Bottom table title", "default": "BOTTOM WEAR (inches)"},
+    {"type": "textarea", "id": "size_bottom_rows", "label": "Bottom table (one row per line, separate values with |)", "default": "SIZE|XXS|XS|S|M|L|XL|XXL\nWAIST|26|28|30|32|34|36|38\nHIP|37|39|41|43|45|49|53\nTHIGH|23|24|25|26|27|28.5|30\nFRONT RISE|11.5|12|12.5|13|13.5|14|14.5\nBACK RISE|13.5|14|14.5|15|15.5|16|16.5\nBOTTOM OPEN|9|10|11|12|13|14|15\nLENGTH|40|40|40|40|40.5|41|41"},
+    {"type": "textarea", "id": "size_notes", "label": "Notes (one per line)", "default": "The sizes mentioned are GARMENT measurements\nEach style is unique. Please check the description to know length of the style. For any further query reach out to us.\nBody measurement of bust/ hip should at least be 3” less than garment measurement.\nIf you have a bigger torso than lower, or vice-versa, you can choose different sizes for top and bottom. Please reach out to us on WhatsApp 8800103552 while placing the order.\nWe also provide size customization on prepaid orders. Please reach out to us on WhatsApp 8800103552 while placing the order"},
+    {"type": "text", "id": "size_wa_label", "label": "WhatsApp button label", "default": "Ask us on WhatsApp"},
+    {"type": "textarea", "id": "size_message", "label": "Pre-filled WhatsApp message", "default": "Hi! I’d like help with size and fit."},
 
     { "type": "header", "content": "WhatsApp contact" },
     { "type": "text", "id": "whatsapp_number", "label": "WhatsApp number", "info": "Include country code, e.g. 918800103552. Spaces, +, dashes and brackets are removed." },
